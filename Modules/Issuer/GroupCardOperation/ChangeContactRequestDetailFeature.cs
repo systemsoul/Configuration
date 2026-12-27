@@ -8,12 +8,12 @@ public static class ChangeContactRequestDetailFeature
         {
             FeatureName = "ChangeContactRequestDetail",
             Enabled = true,
-            Affects = new List<FeatureAffect>()
+            Extensions = new List<FeatureExtension>()
             {
-                new FeatureAffect
+                new FeatureExtension
                 {
-                    TargetFeature = "ChangeContact",
-                    Type = AffectType.AddContextAction,
+                    TargetFeatureKey = "ChangeContact",
+                    Type = FeatureExtensionType.AddContextAction,
                     Payload = new List<object>
                     {
                         new ContextMenuAction

@@ -1,31 +1,15 @@
-﻿using Intek_BackofficeConfig.Contracts.Models.Form;
+﻿using Intek_BackofficeConfig.Configuration;
 
 namespace Intek_BackofficeConfig.Modules;
 
+/// <summary>
+/// سازگار با کدهای قدیمی؛ logic ترکیب extensionها به ConfigurationResolver منتقل شده است.
+/// </summary>
+[Obsolete("Use IConfigurationResolver instead.")]
 public class FeatureComposer
 {
     public static void ApplyAffects(IList<Feature> features)
     {
-        foreach (var feature in features.Where(f => f.Affects?.Any() == true))
-        {
-            foreach (var affect in feature.Affects!)
-            {
-                var target = features.FirstOrDefault(f => f.FeatureName == affect.TargetFeature);
-                if (target is null) continue;
-
-                switch (affect.Type)
-                {
-                    case AffectType.AddField:
-                        var newFields = affect.Payload?.OfType<FormField>() ?? [];
-                        target.FormConfig?.Elements?.AddRange(newFields);
-                        break;
-
-                    case AffectType.AddContextAction:
-                        var newActions = affect.Payload?.OfType<ContextMenuAction>() ?? [];
-                        target.ContextMenuActions?.AddRange(newActions);
-                        break;
-                }
-            }
-        }
+        new ConfigurationResolver().ApplyExtensions(features);
     }
 }

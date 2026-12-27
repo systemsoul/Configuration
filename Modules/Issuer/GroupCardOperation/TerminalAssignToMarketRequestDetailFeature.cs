@@ -9,12 +9,12 @@ public static class TerminalAssignToMarketRequestDetailFeature
             FeatureName = "TerminalAssignToMarketRequestDetail",
             Enabled = true,
             ColumnConfigs = Columns(),
-            Affects = new List<FeatureAffect>()
+            Extensions = new List<FeatureExtension>()
             {
-                new FeatureAffect()
+                new FeatureExtension()
                 {
-                    TargetFeature = "TerminalAssignToMarket",
-                    Type = AffectType.AddContextAction,
+                    TargetFeatureKey = "TerminalAssignToMarket",
+                    Type = FeatureExtensionType.AddContextAction,
                     Payload = new List<object>
                     {
                         new ContextMenuAction

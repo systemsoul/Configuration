@@ -13,12 +13,12 @@ public static class ParentChildCardCapabilityRequestDetailFeature
                 CreateCardNo()
             },
             ColumnConfigs = Columns(),
-            Affects = new List<FeatureAffect>()
+            Extensions = new List<FeatureExtension>()
             {
-                new FeatureAffect()
+                new FeatureExtension()
                 {
-                    TargetFeature = "ParentChildCardCapabilities",
-                    Type = AffectType.AddContextAction,
+                    TargetFeatureKey = "ParentChildCardCapabilities",
+                    Type = FeatureExtensionType.AddContextAction,
                     Payload = new List<object>
                     {
                         new ContextMenuAction

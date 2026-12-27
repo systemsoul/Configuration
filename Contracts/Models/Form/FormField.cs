@@ -14,7 +14,7 @@ public abstract class FormElement
     public object? DefaultValue { get; init; } // مقدار پیش‌فرض
 
     [Newtonsoft.Json.JsonConverter(typeof(ValidatorListConverter))]
-    public List<Validator>? Validators { get; init; } // ولیدیتورها
+    public List<Validator>? Validators { get; set; } // ولیدیتورها
 }
 
 public sealed class FormField : FormElement;

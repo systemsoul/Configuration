@@ -6,12 +6,12 @@ public static class BackupSegmentFeature
     {
         return new Feature
         {
-            Affects = new List<FeatureAffect>()
+            Extensions = new List<FeatureExtension>()
             {
-                new FeatureAffect
+                new FeatureExtension
                 {
-                    TargetFeature = "Segment",
-                    Type = AffectType.AddContextAction,
+                    TargetFeatureKey = "Segment",
+                    Type = FeatureExtensionType.AddContextAction,
                     Payload = new List<object>
                     {
                         new ContextMenuAction

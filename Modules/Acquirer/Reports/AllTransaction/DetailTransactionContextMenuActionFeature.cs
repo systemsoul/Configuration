@@ -8,12 +8,12 @@ public class DetailTransactionContextMenuActionFeature
         {
             FeatureName = "Acquirer:DetailAllTransactionContextMenuAction",
             Enabled = true,
-            Affects = new List<FeatureAffect>()
+            Extensions = new List<FeatureExtension>()
             {
-                new FeatureAffect()
+                new FeatureExtension()
                 {
-                    TargetFeature = "Acquirer:AllTransactions",
-                    Type = AffectType.AddContextAction,
+                    TargetFeatureKey = "Acquirer:AllTransactions",
+                    Type = FeatureExtensionType.AddContextAction,
                     Payload = new List<object>
                     {
                         new ContextMenuAction

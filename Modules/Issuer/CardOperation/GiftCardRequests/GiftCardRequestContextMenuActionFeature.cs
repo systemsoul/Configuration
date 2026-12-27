@@ -9,12 +9,12 @@ public static class GiftCardRequestContextMenuActionFeature
             FeatureName = "GiftCardRequestDetailAction",
             Enabled = true,
             ColumnConfigs = Columns(),
-            Affects = new List<FeatureAffect>()
+            Extensions = new List<FeatureExtension>()
             {
-                new FeatureAffect()
+                new FeatureExtension()
                 {
-                    TargetFeature = "GiftCardRequest",
-                    Type = AffectType.AddContextAction,
+                    TargetFeatureKey = "GiftCardRequest",
+                    Type = FeatureExtensionType.AddContextAction,
                     Payload = new List<object>
                     {
                         new ContextMenuAction
