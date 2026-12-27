@@ -2,6 +2,7 @@
 using Intek_BackofficeConfig.Application.Customization.Handler;
 using Intek_BackofficeConfig.Application.Customization.Options;
 using Intek_BackofficeConfig.Application.Customization.Provider;
+using Intek_BackofficeConfig.Configuration;
 using Intek_BackofficeConfig.Contracts.Models.Customization;
 using Intek_BackofficeConfig.Infrastructure.Configurations;
 
@@ -47,7 +48,8 @@ public static class ServiceCollectionExtensions
             IConfigCustomizationService,
             ConfigCustomizationService>();
 
-        // Config Provider
+        // Configuration Resolver و Config Provider
+        services.AddSingleton<IConfigurationResolver, ConfigurationResolver>();
         services.AddScoped<IConfigProvider, ConfigProvider>();
 
         // Navigation Strategies

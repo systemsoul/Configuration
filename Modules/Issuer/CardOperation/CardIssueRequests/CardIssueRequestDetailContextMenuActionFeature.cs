@@ -9,12 +9,12 @@ public static class CardIssueRequestDetailContextMenuActionFeature
             FeatureName = "CardIssueRequestDetailAction",
             Enabled = true,
             ColumnConfigs = Columns(),
-            Affects = new List<FeatureAffect>()
+            Extensions = new List<FeatureExtension>()
             {
-                new FeatureAffect()
+                new FeatureExtension()
                 {
-                    TargetFeature = "CardIssueRequest",
-                    Type = AffectType.AddContextAction,
+                    TargetFeatureKey = "CardIssueRequest",
+                    Type = FeatureExtensionType.AddContextAction,
                     Payload = new List<object>
                     {
                         new ContextMenuAction

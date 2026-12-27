@@ -8,12 +8,12 @@ public static class GiftRequestFinancialApproveActionFeature
         {
             FeatureName = "GiftRequestFinancialApprove",
             Enabled = true,
-            Affects = new List<FeatureAffect>()
+            Extensions = new List<FeatureExtension>()
             {
-                new FeatureAffect()
+                new FeatureExtension()
                 {
-                    TargetFeature = "GiftCardRequest",
-                    Type = AffectType.AddContextAction,
+                    TargetFeatureKey = "GiftCardRequest",
+                    Type = FeatureExtensionType.AddContextAction,
                     Payload = new List<object>
                     {
                         new ContextMenuAction

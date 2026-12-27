@@ -8,12 +8,12 @@ public class AssignSegmentToCardGroupFeature
         {
             FeatureName = "AssignSegmentToCardGroup",
             Enabled = true,
-            Affects = new List<FeatureAffect>()
+            Extensions = new List<FeatureExtension>()
             {
-                new FeatureAffect
+                new FeatureExtension
                 {
-                    TargetFeature = "CardGroup",
-                    Type = AffectType.AddContextAction,
+                    TargetFeatureKey = "CardGroup",
+                    Type = FeatureExtensionType.AddContextAction,
                     Payload = new List<object>
                     {
                         new ContextMenuAction

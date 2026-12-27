@@ -9,12 +9,12 @@ public static class RenewalRequestDetailActionFeature
             FeatureName = "RenewalRequestDetailAction",
             Enabled = true,
             ColumnConfigs = Columns(),
-            Affects = new List<FeatureAffect>()
+            Extensions = new List<FeatureExtension>()
             {
-                new FeatureAffect()
+                new FeatureExtension()
                 {
-                    TargetFeature = "RenewalRequest",
-                    Type = AffectType.AddContextAction,
+                    TargetFeatureKey = "RenewalRequest",
+                    Type = FeatureExtensionType.AddContextAction,
                     Payload = new List<object>
                     {
                         new ContextMenuAction

@@ -9,12 +9,12 @@ public static class ChargeRequestFinancialApproveActionFeature
         {
             FeatureName = "ChargeRequestFinancialApprove",
             Enabled = true,
-            Affects = new List<FeatureAffect>()
+            Extensions = new List<FeatureExtension>()
             {
-                new FeatureAffect()
+                new FeatureExtension()
                 {
-                    TargetFeature = "ChargeRequest",
-                    Type = AffectType.AddContextAction,
+                    TargetFeatureKey = "ChargeRequest",
+                    Type = FeatureExtensionType.AddContextAction,
                     Payload = new List<object>
                     {
                         new ContextMenuAction

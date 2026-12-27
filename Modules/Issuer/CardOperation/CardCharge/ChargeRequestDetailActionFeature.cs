@@ -9,12 +9,12 @@ public static class ChargeRequestDetailActionFeature
             FeatureName = "ChargeRequestDetailContextMenuAction",
             Enabled = true,
             ColumnConfigs = Columns(),
-            Affects = new List<FeatureAffect>()
+            Extensions = new List<FeatureExtension>()
             {
-                new FeatureAffect()
+                new FeatureExtension()
                 {
-                    TargetFeature = "ChargeRequest",
-                    Type = AffectType.AddContextAction,
+                    TargetFeatureKey = "ChargeRequest",
+                    Type = FeatureExtensionType.AddContextAction,
                     Payload = new List<object>
                     {
                         new ContextMenuAction

@@ -1,4 +1,5 @@
 ﻿global using Intek_BackofficeConfig.Contracts.Models;
+global using Intek_BackofficeConfig.Configuration;
 global using Intek_BackofficeConfig.Contracts.Models.Form;
 global using Intek_BackofficeConfig.Contracts.Models.Searchbox;
 global using Intek_BackofficeConfig.Contracts.Models.Table;
