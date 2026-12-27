@@ -1,22 +1,22 @@
-﻿using Intek_BackofficeConfig.Infrastructure.Configurations;
+﻿using Intek_BackofficeConfig.Application.Ports;
+using Intek_BackofficeConfig.Contracts.Models.Table;
+using Intek_BackofficeConfig.Infrastructure.Configurations;
 using Microsoft.Extensions.Options;
 
-namespace Intek_BackofficeConfig.Services;
-
+namespace Intek_BackofficeConfig.Infrastructure.Services;
 
 public sealed class FeatureColumnService : IFeatureColumnService
-{  
+{
     private readonly SettingOptions _options;
     private readonly IConfigProvider _configProvider;
-    
+
     public FeatureColumnService(
-        IConfigProvider configProvider, 
+        IConfigProvider configProvider,
         IOptions<SettingOptions> options)
     {
         _configProvider = configProvider;
         _options = options.Value;
     }
-  
 
     public IList<ColumnConfig> GetColumns(string featureKey)
     {
@@ -28,7 +28,6 @@ public sealed class FeatureColumnService : IFeatureColumnService
 
         if (feature is null)
             return new List<ColumnConfig>();
-            // throw new InvalidOperationException($"Feature '{featureKey}' not found for client '{_options.Client}'.");
 
         return feature.ColumnConfigs ?? new List<ColumnConfig>();
     }
