@@ -1,27 +1,42 @@
 # Configuration framework
 
-## لایه‌ها
+## Solution و پروژه‌ها
+
+`Configuration.sln` شامل پنج پروژه جدا است:
+
+| پروژه | مسئولیت |
+| --- | --- |
+| `Contracts/Contracts.csproj` | Shared Kernel و DTOهای API |
+| `Domain/Domain.csproj` | گراف در-memory `Psp/Service/PspService/Module/Feature` |
+| `Application/Application.csproj` | ports، use caseها و contractsهای Application |
+| `Infrastructure/Infrastructure.csproj` | catalogs، resolver، feature factories و adapters |
+| `Presentation/Presentation.csproj` | میزبان Web API، controllers و composition root |
+
+جهت وابستگی مجاز:
 
 ```text
-Presentation/Controllers
-  -> Application/Services + Application/Ports
-  -> Application/Configuration (application contracts)
-  -> Infrastructure/Configuration (in-memory adapters and resolver)
-  -> Infrastructure/Modules + Infrastructure/Strategies/Navigation
-
-Contracts/Models  -> Shared Kernel DTOs
-Domain/           -> in-memory PSP/Service/PspService/Module/Feature graph
+Contracts <- Domain <- Application <- Infrastructure <- Presentation
 ```
 
-هیچ database seam یا Entity Framework dependency اضافه نشده است.
+`Application` به `Infrastructure` یا `Presentation` وابسته نیست و هیچ database seam
+یا Entity Framework dependency اضافه نشده است.
+
+## اجرای API
+
+```bash
+dotnet run --project Presentation/Presentation.csproj
+```
+
+`Program.cs` و تنظیمات launch در پروژه `Presentation` قرار دارند و assembly خروجی
+همچنان `Intek-BackofficeConfig` است.
 
 ## جریان configuration
 
 ```text
 /api/configs/{client}
-  -> ConfigurationController
-  -> IConfigProvider / ConfigProvider
-  -> IPspConfigurationCatalog.Build(client)
+  -> Presentation/Controllers/ConfigurationController
+  -> IConfigProvider / ConfigProvider (Application)
+  -> IPspConfigurationCatalog.Build(client) (Infrastructure)
   -> IFeatureCatalog factory برای هر فیچر
   -> IConfigurationResolver / ConfigurationResolver
   -> IPspMetadataProvider برای metadata دامنه
@@ -29,6 +44,7 @@ Domain/           -> in-memory PSP/Service/PspService/Module/Feature graph
   -> همان DTO و route قبلی
 ```
 
+`Program.cs` با `AddInfrastructure` از پروژه Infrastructure ثبت DI را انجام می‌دهد.
 `/api/navigations/{client}` و `/api/columns/{featureKey}` نیز routeهای قبلی را
 حفظ کرده‌اند. `client` همان `Psp.Code` است و مقایسه clientها case-insensitive است.
 
@@ -39,12 +55,8 @@ Domain/           -> in-memory PSP/Service/PspService/Module/Feature graph
 2. **Feature Extension** — `Contracts/Models/FeatureExtension.cs`
    رابطه source/target و payload برای اعمال تنظیمات یک فیچر روی فیچر دیگر.
 3. **Configuration Resolver** —
-   `Application/Configuration/IConfigurationResolver.cs` و
-   `Infrastructure/Configuration/ConfigurationResolver.cs`
-   پیدا کردن مقصد، composition و ساخت گراف دامنه.
-
-مدل دامنه در `Domain/` قرار دارد: `Psp`، `Service`، `PspService`، `Module` و `Feature`.
-این مدل فقط در-memory است.
+   `Application/Configuration/IConfigurationResolver.cs` در پروژه Application و
+   `Infrastructure/Configuration/ConfigurationResolver.cs` در پروژه Infrastructure.
 
 ## کاتالوگ
 
@@ -63,11 +75,13 @@ Domain/           -> in-memory PSP/Service/PspService/Module/Feature graph
 
 ## اعتبارسنجی فعلی
 
-- tree-sitter-c-sharp: **238 فایل C#، بدون syntax error**.
+- tree-sitter-c-sharp: **242 فایل C#، بدون syntax error**.
+- پنج پروژه در solution وجود دارد؛ هر فایل C# دقیقاً متعلق به یک پروژه است و
+  گراف ProjectReferenceها بدون cycle است.
+- بررسی استاتیک usingها: صفر unresolved و صفر forbidden cross-layer using.
 - **169 تعریف، 298 ارجاع، 168 factory ارجاع‌شده، صفر ارجاع missing**.
-- همه **172 ارجاع fully-qualified** به نوع/متد موجود در `Infrastructure/Modules`
-  بررسی شده‌اند.
+- همه **172 ارجاع fully-qualified** به نوع/متد موجود در Infrastructure بررسی شده‌اند.
 - **20 گروه PSP/module** با نسخه اولیه مقایسه شده‌اند؛ فقط دو حذف PEC موردخواست
   کاربر اعمال شده است.
 - .NET SDK در محیط در دسترس نیست؛ بنابراین `dotnet build` و تست runtime انجام
-  نشده است و سازگاری runtime API هنوز باید در CI یا محیط .NET تأیید شود.
+  نشده است و سازگاری runtime API باید در CI یا محیط .NET تأیید شود.

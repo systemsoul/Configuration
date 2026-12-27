@@ -1,4 +1,6 @@
-﻿using Intek_BackofficeConfig.Application.Configuration;
+﻿using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using Intek_BackofficeConfig.Application.Configuration;
 using Intek_BackofficeConfig.Application.Customization;
 using Intek_BackofficeConfig.Application.Customization.Handler;
 using Intek_BackofficeConfig.Application.Customization.Options;
@@ -10,11 +12,11 @@ using Intek_BackofficeConfig.Infrastructure.Customization;
 using Intek_BackofficeConfig.Infrastructure.Services;
 using Intek_BackofficeConfig.Infrastructure.Strategies.Navigation;
 
-namespace Intek_BackofficeConfig.Extensions;
+namespace Intek_BackofficeConfig.Infrastructure.Extensions;
 
 public static class ServiceCollectionExtensions
 {
-    public static IServiceCollection AddApplicationServices(
+    public static IServiceCollection AddInfrastructure(
         this IServiceCollection services,
         IConfiguration configuration)
     {
