@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Contracts.Models.Form;
+﻿namespace Configuration.Contracts.Models.Form;
 
 public class FormConfig
 {

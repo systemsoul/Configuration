@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Acquirer.BasicInfo;
+﻿namespace Configuration.Infrastructure.Modules.Acquirer.BasicInfo;
 
 public static class BankFeature
 {

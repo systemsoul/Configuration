@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Acquirer.PaymentGateWay;
+﻿namespace Configuration.Infrastructure.Modules.Acquirer.PaymentGateWay;
 
 public class InternetUserFeature
 {

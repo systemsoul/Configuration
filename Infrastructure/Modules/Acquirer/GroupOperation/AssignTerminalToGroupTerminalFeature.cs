@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Acquirer.GroupOperation;
+﻿namespace Configuration.Infrastructure.Modules.Acquirer.GroupOperation;
 
 public static class AssignTerminalToGroupTerminalFeature
 {

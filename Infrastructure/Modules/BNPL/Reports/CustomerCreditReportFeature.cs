@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.BNPL.Reports;
+﻿namespace Configuration.Infrastructure.Modules.BNPL.Reports;
 
 public static class CustomerCreditReportFeature
 {

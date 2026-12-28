@@ -1,7 +1,7 @@
-﻿using Intek_BackofficeConfig.Contracts.Models;
-using Intek_BackofficeConfig.Contracts.Models.Customization;
+﻿using Configuration.Contracts.Models;
+using Configuration.Contracts.Models.Customization;
 
-namespace Intek_BackofficeConfig.Application.Ports;
+namespace Configuration.Application.Ports;
 
 public interface IConfigCustomizationHandler
 {

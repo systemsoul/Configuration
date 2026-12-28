@@ -1,4 +1,4 @@
-namespace Intek_BackofficeConfig.Domain;
+namespace Configuration.Domain;
 
 /// <summary>
 /// ماژول متعلق به یک PspService؛ هر سرویس می‌تواند چند ماژول داشته باشد.
@@ -13,5 +13,5 @@ public sealed class Module
 
     public bool IsEnabled { get; set; }
 
-    public IList<global::Intek_BackofficeConfig.Domain.Feature> Features { get; set; } = new List<global::Intek_BackofficeConfig.Domain.Feature>();
+    public IList<global::Configuration.Domain.Feature> Features { get; set; } = new List<global::Configuration.Domain.Feature>();
 }

@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Acquirer.Reports.PaymentGateWay;
+﻿namespace Configuration.Infrastructure.Modules.Acquirer.Reports.PaymentGateWay;
 
 public static class ReferrerFeature
 {

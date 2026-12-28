@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Acquirer.Reports.Form9;
+﻿namespace Configuration.Infrastructure.Modules.Acquirer.Reports.Form9;
 
 public static class Form9Feature
 {

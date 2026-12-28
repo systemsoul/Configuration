@@ -1,8 +1,8 @@
-using Intek_BackofficeConfig.Contracts.Models.Searchbox;
-using Intek_BackofficeConfig.Contracts.Models.Table;
-using Intek_BackofficeConfig.Contracts.Models.Form;
+using Configuration.Contracts.Models.Searchbox;
+using Configuration.Contracts.Models.Table;
+using Configuration.Contracts.Models.Form;
 
-namespace Intek_BackofficeConfig.Contracts.Models;
+namespace Configuration.Contracts.Models;
 
 /// <summary>
 /// مفهوم ۱: Feature Configuration.

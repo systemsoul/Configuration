@@ -2,7 +2,11 @@
 
 ## Solution و پروژه‌ها
 
-`Configuration.sln` شامل پنج پروژه جدا است:
+`Configuration.sln` شامل پنج پروژه جدا است. قاعده namespaceها `Configuration.<ProjectName>` است؛
+مثلاً `Configuration.Contracts`، `Configuration.Domain`، `Configuration.Application`،
+`Configuration.Infrastructure` و `Configuration.Presentation`.
+AssemblyName خروجی API همچنان `Intek-BackofficeConfig` است.
+
 
 | پروژه | مسئولیت |
 | --- | --- |

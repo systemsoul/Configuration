@@ -1,4 +1,4 @@
-namespace Intek_BackofficeConfig.Contracts.Models;
+namespace Configuration.Contracts.Models;
 
 /// <summary>
 /// مفهوم ۲: Feature Extension.

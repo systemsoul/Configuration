@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Issuer.CardOperation.RenewalRequests;
+﻿namespace Configuration.Infrastructure.Modules.Issuer.CardOperation.RenewalRequests;
 
 public static class RenewalRequestFeature
 {

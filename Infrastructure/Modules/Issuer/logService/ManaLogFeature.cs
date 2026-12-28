@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Issuer.LogService;
+﻿namespace Configuration.Infrastructure.Modules.Issuer.LogService;
 
 public static class ManaLogFeature
 {

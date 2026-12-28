@@ -1,4 +1,4 @@
-namespace Intek_BackofficeConfig.Domain;
+namespace Configuration.Domain;
 
 /// <summary>
 /// سرویسی که یک PSP می‌تواند داشته باشد یا نداشته باشد.

@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Loyalty;
+﻿namespace Configuration.Infrastructure.Modules.Loyalty;
 
 public static class CustomerFeature
 {

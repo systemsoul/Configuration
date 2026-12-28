@@ -1,8 +1,8 @@
 using System.Security.Claims;
-using Intek_BackofficeConfig.Application.Ports;
+using Configuration.Application.Ports;
 using Microsoft.AspNetCore.Authorization;
 
-namespace Intek_BackofficeConfig.Presentation.Controllers
+namespace Configuration.Presentation.Controllers
 {
     [ApiController]
     [Route("[controller]")]

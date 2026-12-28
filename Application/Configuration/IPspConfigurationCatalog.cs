@@ -1,6 +1,6 @@
-using Intek_BackofficeConfig.Contracts.Models;
+using Configuration.Contracts.Models;
 
-namespace Intek_BackofficeConfig.Application.Configuration;
+namespace Configuration.Application.Configuration;
 
 /// <summary>
 /// Application port for reading a PSP's configuration composition.

@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Acquirer.Monitoring.User;
+﻿namespace Configuration.Infrastructure.Modules.Acquirer.Monitoring.User;
 
 public static class MonitoringMessageAssignmentContextMenuFeature
 {

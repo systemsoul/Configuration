@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Accounting.BasicInfo;
+﻿namespace Configuration.Infrastructure.Modules.Accounting.BasicInfo;
 
 public static class DocumentTypeFeature
 {

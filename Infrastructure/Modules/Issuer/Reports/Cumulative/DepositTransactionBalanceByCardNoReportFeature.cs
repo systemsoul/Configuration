@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Issuer.Reports.Cumulative;
+﻿namespace Configuration.Infrastructure.Modules.Issuer.Reports.Cumulative;
 
 public static class DepositTransactionBalanceByCardNoReportFeature
 {

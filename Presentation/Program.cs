@@ -1,5 +1,5 @@
 using System.Text.Json.Serialization;
-using Intek_BackofficeConfig.Infrastructure.Extensions;
+using Configuration.Infrastructure.Extensions;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 

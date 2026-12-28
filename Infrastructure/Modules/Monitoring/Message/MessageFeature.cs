@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Acquirer.Monitoring.Message;
+﻿namespace Configuration.Infrastructure.Modules.Acquirer.Monitoring.Message;
 
 public static class MonitoringMessageFeature
 {

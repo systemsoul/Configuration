@@ -3,7 +3,7 @@
     <TargetFramework>net8.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <RootNamespace>Intek_BackofficeConfig.Infrastructure</RootNamespace>
+    <RootNamespace>Configuration.Infrastructure</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>

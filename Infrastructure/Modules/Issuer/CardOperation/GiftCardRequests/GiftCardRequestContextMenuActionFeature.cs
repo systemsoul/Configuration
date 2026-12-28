@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Issuer.CardOperation.GiftCardRequests;
+﻿namespace Configuration.Infrastructure.Modules.Issuer.CardOperation.GiftCardRequests;
 
 public static class GiftCardRequestContextMenuActionFeature
 {

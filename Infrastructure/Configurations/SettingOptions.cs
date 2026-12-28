@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Configurations;
+﻿namespace Configuration.Infrastructure.Configurations;
 
 public class SettingOptions
 {

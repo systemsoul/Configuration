@@ -1,7 +1,7 @@
 ﻿
-namespace Intek_BackofficeConfig.Application.Ports;
+namespace Configuration.Application.Ports;
 
-using Intek_BackofficeConfig.Contracts.Models;
+using Configuration.Contracts.Models;
 
 public interface IConfigProvider
 {

@@ -1,4 +1,4 @@
-namespace Intek_BackofficeConfig.Application.Configuration;
+namespace Configuration.Application.Configuration;
 
 /// <summary>
 /// Application port for feature definitions and their configuration factories.

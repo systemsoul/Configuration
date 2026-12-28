@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Contracts.Models.Searchbox;
+﻿namespace Configuration.Contracts.Models.Searchbox;
 
 public sealed class ButtonToggleItem
 {

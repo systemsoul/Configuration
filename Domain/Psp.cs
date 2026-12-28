@@ -1,4 +1,4 @@
-namespace Intek_BackofficeConfig.Domain;
+namespace Configuration.Domain;
 
 /// <summary>
 /// شرکت ارائه‌دهنده خدمات پرداخت (PSP).

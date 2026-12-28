@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Acquirer.Reports;
+﻿namespace Configuration.Infrastructure.Modules.Acquirer.Reports;
 
 public class DetailTransactionContextMenuActionFeature
 {

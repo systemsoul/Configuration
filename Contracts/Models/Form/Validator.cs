@@ -1,7 +1,7 @@
 ﻿using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Intek_BackofficeConfig.Contracts.Models.Form;
+namespace Configuration.Contracts.Models.Form;
 
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "type")]
 [JsonDerivedType(typeof(RequiredValidator), "required")]

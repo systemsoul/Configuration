@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Acquirer.Monitoring.MessageLimit;
+﻿namespace Configuration.Infrastructure.Modules.Acquirer.Monitoring.MessageLimit;
 
 public static class MonitoringMessageLimitFeature
 {

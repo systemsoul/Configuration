@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Issuer.CardOperation.CardIssueRequests;
+﻿namespace Configuration.Infrastructure.Modules.Issuer.CardOperation.CardIssueRequests;
 
 public static class CardIssueRequestFeature
 {

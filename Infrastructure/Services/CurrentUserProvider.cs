@@ -1,8 +1,8 @@
-﻿using Intek_BackofficeConfig.Application.Ports;
-using Intek_BackofficeConfig.Contracts.Models.Customization;
+﻿using Configuration.Application.Ports;
+using Configuration.Contracts.Models.Customization;
 using Microsoft.AspNetCore.Http;
 
-namespace Intek_BackofficeConfig.Infrastructure.Services;
+namespace Configuration.Infrastructure.Services;
 
 public sealed class CurrentUserProvider : ICurrentUserProvider
 {

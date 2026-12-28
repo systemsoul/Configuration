@@ -1,10 +1,10 @@
 // PSP compositions migrated from the existing configuration strategies.
-using ApiFeature = Intek_BackofficeConfig.Contracts.Models.Feature;
-using ApiModule = Intek_BackofficeConfig.Contracts.Models.Module;
-using ApiConfig = Intek_BackofficeConfig.Contracts.Models.Config;
-using Intek_BackofficeConfig.Application.Configuration;
+using ApiFeature = Configuration.Contracts.Models.Feature;
+using ApiModule = Configuration.Contracts.Models.Module;
+using ApiConfig = Configuration.Contracts.Models.Config;
+using Configuration.Application.Configuration;
 
-namespace Intek_BackofficeConfig.Infrastructure.Configuration;
+namespace Configuration.Infrastructure.Configuration;
 
 /// <summary>
 /// تعریف ترکیب سرویس‌ها، ماژول‌ها و فیچرها برای هر PSP.
@@ -25,8 +25,8 @@ public sealed class PspConfigurationCatalog : IPspConfigurationCatalog
                     Feature("CardTransactionReportFeature.Create"),
                     Feature("CardTXNReportFeature.Create"),
                     Feature("TotalCardTransactionsReportFeature.Create"),
-                    Feature("TotalCardTransactionsByCardGroupReportFeature.Create"),
-                ),
+                    Feature("TotalCardTransactionsByCardGroupReportFeature.Create")
+                )
             ),
             Service("Customers",
                 Module("Customers", "Customers", true,
@@ -34,8 +34,8 @@ public sealed class PspConfigurationCatalog : IPspConfigurationCatalog
                     Feature("ProvinceFeature.CreateProvince"),
                     Feature("CityFeature.CreateCity"),
                     Feature("IndividualCustomerFeature.CreateIndividualCustomer"),
-                    Feature("LegalCustomerFeature.CreateLegalCustomer"),
-                ),
+                    Feature("LegalCustomerFeature.CreateLegalCustomer")
+                )
             ),
             Service("BNPL",
                 Module("BNPL", "BNPL", true,
@@ -48,8 +48,8 @@ public sealed class PspConfigurationCatalog : IPspConfigurationCatalog
                     Feature("CreditCardBalanceReportFeature.Create"),
                     Feature("InstallmentPaymentPlanFeature.Create"),
                     Feature("CustomerCreditReportFeature.Create"),
-                    Feature("CustomerPurchaseReportFeature.Create"),
-                ),
+                    Feature("CustomerPurchaseReportFeature.Create")
+                )
             ),
             Service("Accounting",
                 Module("Accounting", "Accounting", true,
@@ -67,14 +67,14 @@ public sealed class PspConfigurationCatalog : IPspConfigurationCatalog
                     Feature("DocumentDetailReportFeature.Create"),
                     Feature("AccountTurnoverReportFeature.Create"),
                     Feature("FundDocumentReportFeature.Create"),
-                    Feature("ChargeFundReportFeature.Create"),
-                ),
+                    Feature("ChargeFundReportFeature.Create")
+                )
             ),
             Service("Security",
                 Module("Security", "Security", true,
                     Feature("UserPnaFeature.Create"),
-                    Feature("RoleFeature.Create"),
-                ),
+                    Feature("RoleFeature.Create")
+                )
             ),
             Service("Loyalty",
                 Module("Loyalty", "Loyalty", true,
@@ -84,9 +84,9 @@ public sealed class PspConfigurationCatalog : IPspConfigurationCatalog
                     Feature("PartnerFeature.Create"),
                     Feature("AssignTerminalToPartnerFeature.Create"),
                     Feature("LoyaltyRewardFeature.Create"),
-                    Feature("LoyaltyRuleFeature.Create"),
-                ),
-            ),
+                    Feature("LoyaltyRuleFeature.Create")
+                )
+            )
         ),
         Psp("IRANKISH",
             Service("Acquirer",
@@ -128,14 +128,14 @@ public sealed class PspConfigurationCatalog : IPspConfigurationCatalog
                     Feature("IntTxnFeature.Create"),
                     Feature("TransactionSummaryFeature.Create"),
                     Feature("ChargeSellFeature.Create"),
-                    Feature("Form9Feature.Create"),
-                ),
+                    Feature("Form9Feature.Create")
+                )
             ),
             Service("Security",
                 Module("Security", "Security", true,
                     Feature("UserFeature.Create"),
-                    Feature("RoleFeature.Create"),
-                ),
+                    Feature("RoleFeature.Create")
+                )
             ),
             Service("Monitoring",
                 Module("Monitoring", "Monitoring", true,
@@ -144,14 +144,14 @@ public sealed class PspConfigurationCatalog : IPspConfigurationCatalog
                     Feature("MonitoringUserFeature.Create"),
                     Feature("MonitoringMessageAssignmentContextMenuFeature.Create"),
                     Feature("MonitoringMessageLimitFeature.Create"),
-                    Feature("UserTemplateMessageFeature.Create"),
-                ),
-            ),
+                    Feature("UserTemplateMessageFeature.Create")
+                )
+            )
         ),
         Psp("PEC",
             Service("Issuer",
                 Module("Issuer", "Issuer", true,
-                    Feature("AdvancedSearchFeature.CreateAdvancedSearchBase", f => { f.SearchBoxConfigs?.Add(global::Intek_BackofficeConfig.Infrastructure.Modules.Issuer.CardOperation.AdvancedSearchFeature.CreateIsMana()); f.ColumnConfigs?.Add(global::Intek_BackofficeConfig.Infrastructure.Modules.Issuer.CardOperation.AdvancedSearchFeature.AddIsManaColumn()); f.ContextMenuActions?.Clear(); }),
+                    Feature("AdvancedSearchFeature.CreateAdvancedSearchBase", f => { f.SearchBoxConfigs?.Add(global::Configuration.Infrastructure.Modules.Issuer.CardOperation.AdvancedSearchFeature.CreateIsMana()); f.ColumnConfigs?.Add(global::Configuration.Infrastructure.Modules.Issuer.CardOperation.AdvancedSearchFeature.AddIsManaColumn()); f.ContextMenuActions?.Clear(); }),
                     Feature("ChangeCardChargeEnableFeature.Create"),
                     Feature("IssuancePrimaryPasswordActionFeature.Create"),
                     Feature("CardIssueRequestPecFeature.Create"),
@@ -161,15 +161,15 @@ public sealed class PspConfigurationCatalog : IPspConfigurationCatalog
                     Feature("UnblockActionFeature.Create"),
                     Feature("ChargeRequestFinancialApproveActionFeature.Create"),
                     Feature("DailyDepositBalanceSummaryReportFeature.Create"),
-                    Feature("ManaLogFeature.Create"),
-                ),
+                    Feature("ManaLogFeature.Create")
+                )
             ),
             Service("Security",
                 Module("Security", "Security", true,
                     Feature("UserFeature.Create"),
-                    Feature("RoleFeature.Create"),
-                ),
-            ),
+                    Feature("RoleFeature.Create")
+                )
+            )
         ),
         Psp("PNA",
             Service("Issuer",
@@ -190,7 +190,7 @@ public sealed class PspConfigurationCatalog : IPspConfigurationCatalog
                     Feature("IssuancePrimaryPasswordActionFeature.Create"),
                     Feature("IssuanceSecondaryPasswordActionFeature.Create"),
                     Feature("AdvancedSearchPnaFeature.Create"),
-                    Feature("SearchFeature.Create", f => { f.ColumnConfigs?.Add(global::Intek_BackofficeConfig.Infrastructure.Modules.Issuer.CardOperation.AdvancedSearchFeature.AddAgencyColumn()); }),
+                    Feature("SearchFeature.Create", f => { f.ColumnConfigs?.Add(global::Configuration.Infrastructure.Modules.Issuer.CardOperation.AdvancedSearchFeature.AddAgencyColumn()); }),
                     Feature("CardIssueRequestFeature.Create"),
                     Feature("CardIssueRequestDetailContextMenuActionFeature.Create"),
                     Feature("ChargeRequestFeature.Create"),
@@ -237,8 +237,8 @@ public sealed class PspConfigurationCatalog : IPspConfigurationCatalog
                     Feature("FloatBasedInterestReportFeature.Create"),
                     Feature("CardActivityReportFeature.Create"),
                     Feature("DepositTransactionBalanceByCardNoReportFeature.Create"),
-                    Feature("DepositTransactionBalanceByCardGroupReportFeature.Create"),
-                ),
+                    Feature("DepositTransactionBalanceByCardGroupReportFeature.Create")
+                )
             ),
             Service("Customers",
                 Module("Customers", "Customers", true,
@@ -246,8 +246,8 @@ public sealed class PspConfigurationCatalog : IPspConfigurationCatalog
                     Feature("ProvinceFeature.CreateProvince"),
                     Feature("CityFeature.CreateCity"),
                     Feature("IndividualCustomerFeature.CreateIndividualCustomer"),
-                    Feature("LegalCustomerFeature.CreateLegalCustomer"),
-                ),
+                    Feature("LegalCustomerFeature.CreateLegalCustomer")
+                )
             ),
             Service("BNPL",
                 Module("BNPL", "BNPL", false,
@@ -257,8 +257,8 @@ public sealed class PspConfigurationCatalog : IPspConfigurationCatalog
                     Feature("CreditAccountStatmentReportFeature.Create"),
                     Feature("CreditAccountStatmentByCardGroupReportFeature.Create"),
                     Feature("CreditStatementInstallmentsReportFeature.Create"),
-                    Feature("CreditCardBalanceReportFeature.Create"),
-                ),
+                    Feature("CreditCardBalanceReportFeature.Create")
+                )
             ),
             Service("Accounting",
                 Module("Accounting", "Accounting", true,
@@ -275,8 +275,8 @@ public sealed class PspConfigurationCatalog : IPspConfigurationCatalog
                     Feature("DocumentDetailReportFeature.Create"),
                     Feature("AccountTurnoverReportFeature.Create"),
                     Feature("FundDocumentReportFeature.Create"),
-                    Feature("ChargeFundReportFeature.Create"),
-                ),
+                    Feature("ChargeFundReportFeature.Create")
+                )
             ),
             Service("Loyalty",
                 Module("Loyalty", "Loyalty", false,
@@ -286,8 +286,8 @@ public sealed class PspConfigurationCatalog : IPspConfigurationCatalog
                     Feature("PartnerFeature.Create"),
                     Feature("AssignTerminalToPartnerFeature.Create"),
                     Feature("LoyaltyRewardFeature.Create"),
-                    Feature("LoyaltyRuleFeature.Create"),
-                ),
+                    Feature("LoyaltyRuleFeature.Create")
+                )
             ),
             Service("Acquirer",
                 Module("Acquirer", "Acquirer", true,
@@ -332,15 +332,15 @@ public sealed class PspConfigurationCatalog : IPspConfigurationCatalog
                     Feature("ChargeSellFeature.Create"),
                     Feature("RefundTxnFeature.Create"),
                     Feature("RefundFeature.Create"),
-                    Feature("AssignTerminalToGroupTerminalFeature.Create"),
-                ),
+                    Feature("AssignTerminalToGroupTerminalFeature.Create")
+                )
             ),
             Service("Security",
                 Module("Security", "Security", true,
                     Feature("UserPnaFeature.Create"),
-                    Feature("RoleFeature.Create"),
-                ),
-            ),
+                    Feature("RoleFeature.Create")
+                )
+            )
         ),
         Psp("Refah",
             Service("Acquirer",
@@ -393,15 +393,15 @@ public sealed class PspConfigurationCatalog : IPspConfigurationCatalog
                     Feature("ChargeSellFeature.Create"),
                     Feature("Form9Feature.Create"),
                     Feature("InvalidIPFeature.Create"),
-                    Feature("ReferrerFeature.Create"),
-                ),
+                    Feature("ReferrerFeature.Create")
+                )
             ),
             Service("Security",
                 Module("Security", "Security", true,
                     Feature("UserFeature.Create"),
-                    Feature("RoleFeature.Create"),
-                ),
-            ),
+                    Feature("RoleFeature.Create")
+                )
+            )
         ),
     };
 

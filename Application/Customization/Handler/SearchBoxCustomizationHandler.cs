@@ -1,7 +1,7 @@
-﻿using Intek_BackofficeConfig.Contracts.Models;
-using Intek_BackofficeConfig.Contracts.Models.Customization;
+﻿using Configuration.Contracts.Models;
+using Configuration.Contracts.Models.Customization;
 
-namespace Intek_BackofficeConfig.Application.Customization.Handler;
+namespace Configuration.Application.Customization.Handler;
 
 public sealed class SearchBoxCustomizationHandler
     : IConfigCustomizationHandler

@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Contracts.Models.Table;
+﻿namespace Configuration.Contracts.Models.Table;
 
 public sealed class ColumnConfig
 {

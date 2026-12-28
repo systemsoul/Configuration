@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Contracts.Models.Navigations;
+﻿namespace Configuration.Contracts.Models.Navigations;
 
 public class NavigationModule
 {

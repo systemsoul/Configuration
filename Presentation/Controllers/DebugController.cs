@@ -1,8 +1,8 @@
-﻿// using Intek_BackofficeConfig.Infrastructure.Configurations;
+﻿// using Configuration.Infrastructure.Configurations;
 // using Microsoft.AspNetCore.Mvc;
 // using Microsoft.Extensions.Options;
 //
-// namespace Intek_BackofficeConfig.Presentation.Controllers;
+// namespace Configuration.Presentation.Controllers;
 //
 // [ApiController]
 // [Route("[controller]")]
