@@ -2,19 +2,19 @@
 
 ## Solution و پروژه‌ها
 
-`Configuration.sln` شامل پنج پروژه جدا است. قاعده namespaceها `Configuration.<ProjectName>` است؛
-مثلاً `Configuration.Contracts`، `Configuration.Domain`، `Configuration.Application`،
+`Configuration.sln` شامل پنج پروژه جدا است و هر پروژه همچنان `net8.0` است.
+قاعده namespaceها `Configuration.<ProjectName>` است:
+`Configuration.Contracts`، `Configuration.Domain`، `Configuration.Application`،
 `Configuration.Infrastructure` و `Configuration.Presentation`.
 AssemblyName خروجی API همچنان `Intek-BackofficeConfig` است.
-
 
 | پروژه | مسئولیت |
 | --- | --- |
 | `Contracts/Contracts.csproj` | Shared Kernel و DTOهای API |
-| `Domain/Domain.csproj` | گراف در-memory `Psp/Service/PspService/Module/Feature` |
-| `Application/Application.csproj` | ports، use caseها و contractsهای Application |
-| `Infrastructure/Infrastructure.csproj` | catalogs، resolver، feature factories و adapters |
-| `Presentation/Presentation.csproj` | میزبان Web API، controllers و composition root |
+| `Domain/Domain.csproj` | گراف دامنه و entityهای persistence |
+| `Application/Application.csproj` | ports و use caseها؛ بدون dependency به EF Core |
+| `Infrastructure/Infrastructure.csproj` | EF Core context، SQL Server adapters، resolver و seed |
+| `Presentation/Presentation.csproj` | میزبان Web API و composition root |
 
 جهت وابستگی مجاز:
 
@@ -22,70 +22,126 @@ AssemblyName خروجی API همچنان `Intek-BackofficeConfig` است.
 Contracts <- Domain <- Application <- Infrastructure <- Presentation
 ```
 
-`Application` به `Infrastructure` یا `Presentation` وابسته نیست و هیچ database seam
-یا Entity Framework dependency اضافه نشده است.
+## SQL Server persistence
 
-## اجرای API
+`ConfigurationDbContext` از **EF Core 8.0.20** و provider **SQL Server** استفاده می‌کند.
+جداول اصلی عبارت‌اند از:
 
-```bash
-dotnet run --project Presentation/Presentation.csproj
+- `ConfigurationPsps` و `ConfigurationServices`
+- `ConfigurationPspServices` و `ConfigurationModules`
+- `ConfigurationFeatureDefinitions` و `ConfigurationPspFeatures`
+- `ConfigurationNavigations`
+
+تعریف فیچر جدا از انتساب آن به PSP نگهداری می‌شود. بنابراین فیچرهای مشترک و
+customization مختص PSP با هم سازگارند. اگر `ConfigurationJson` در انتساب-null باشد،
+تعریف مشترک استفاده می‌شود. داده‌های polymorphic مانند فرم، validatorها، search-box،
+column و payload extension به صورت JSON در ستون‌های `nvarchar(max)` ذخیره می‌شوند؛
+`ConfigurationJsonSerializer` discriminatorهای نوع را هنگام خواندن بازسازی می‌کند.
+
+مهاجرت اولیه در:
+
+```text
+Infrastructure/Persistence/Migrations/20261227000000_InitialConfiguration.cs
+Infrastructure/Persistence/Migrations/20261227000000_InitialConfiguration.Designer.cs
 ```
 
-`Program.cs` و تنظیمات launch در پروژه `Presentation` قرار دارند و assembly خروجی
-همچنان `Intek-BackofficeConfig` است.
+و model snapshot در پوشه همان migration قرار دارد. seed اولیه نسخه‌دار و embedded
+است:
 
-## جریان configuration
+```text
+Infrastructure/Persistence/Seed/configuration-seed.json
+```
+
+این snapshot شامل **169 تعریف فیچر** (شامل تعریف‌های بدون انتساب)، **5 PSP**،
+**298 انتساب فیچر** (168 تعریف ارجاع‌شده) و **5 navigation tree** است. دو override
+اختصاصی PEC advanced search و PNA search نیز حفظ شده‌اند. seed idempotent است و
+صف‌های موجود را در هر startup بازنویسی نمی‌کند.
+
+## اجرا و connection string
+
+هیچ credential یا connection string تولیدی در repository ثبت نشده است. برای اتصال
+به SQL Server یکی از این تنظیمات را بدهید:
+
+```bash
+export ConnectionStrings__Configuration='your-sql-server-connection-string'
+# یا در appsettings.json:
+# "ConnectionStrings": { "Configuration": "your-sql-server-connection-string" }
+```
+
+وقتی connection string تنظیم شود، `Program.cs` به طور پیش‌فرض migrationها را اعمال
+و seed را اجرا می‌کند. برای اعمال دستی در deployment pipeline می‌توان:
+
+```json
+"Database": { "AutoInitialize": false }
+```
+
+را تنظیم کرد. برای تولید/اعمال migration با ابزار `dotnet-ef`:
+
+```bash
+dotnet ef database update --project Infrastructure/Infrastructure.csproj --startup-project Presentation/Presentation.csproj
+```
+
+این دستور فقط schema را اعمال می‌کند. seed همراه با migration در startup اجرا
+می‌شود؛ اگر `AutoInitialize=false` باشد، initializer/seeder باید جداگانه در pipeline
+فراخوانی شود. برای seed خودکار می‌توان `AutoInitialize=true` را هنگام startup فعال کرد.
+
+`Settings:Client` همان رفتار قبلی را برای route ستون‌ها حفظ می‌کند؛ مثال:
+
+```bash
+export Settings__Client=BNPLPna
+```
+
+## جریان API
 
 ```text
 /api/configs/{client}
-  -> Presentation/Controllers/ConfigurationController
+  -> ConfigurationController
   -> IConfigProvider / ConfigProvider (Application)
-  -> IPspConfigurationCatalog.Build(client) (Infrastructure)
-  -> IFeatureCatalog factory برای هر فیچر
+  -> IConfigurationCatalog / DatabaseConfigurationCatalog (Infrastructure)
   -> IConfigurationResolver / ConfigurationResolver
-  -> IPspMetadataProvider برای metadata دامنه
+  -> IPspMetadataProvider / DatabasePspMetadataProvider
   -> ConfigCustomizationService
   -> همان DTO و route قبلی
 ```
 
-`Program.cs` با `AddInfrastructure` از پروژه Infrastructure ثبت DI را انجام می‌دهد.
-`/api/navigations/{client}` و `/api/columns/{featureKey}` نیز routeهای قبلی را
-حفظ کرده‌اند. `client` همان `Psp.Code` است و مقایسه clientها case-insensitive است.
+`/api/navigations/{client}` از `DatabaseNavigationProvider` و `/api/columns/{featureKey}`
+از configuration ذخیره‌شده استفاده می‌کند. مسیرها و مقایسه case-insensitive clientها
+حفظ شده‌اند.
 
 ## سه مفهوم جدا
 
 1. **Feature Configuration** — `Contracts/Models/FeatureConfiguration.cs`
-   تنظیمات اختصاصی فیچر: `FormConfig`، `ColumnConfigs` و `SearchBoxConfigs`.
 2. **Feature Extension** — `Contracts/Models/FeatureExtension.cs`
-   رابطه source/target و payload برای اعمال تنظیمات یک فیچر روی فیچر دیگر.
-3. **Configuration Resolver** —
-   `Application/Configuration/IConfigurationResolver.cs` در پروژه Application و
-   `Infrastructure/Configuration/ConfigurationResolver.cs` در پروژه Infrastructure.
+3. **Configuration Resolver** — `Application/Configuration/IConfigurationResolver.cs`
+   و `Infrastructure/Configuration/ConfigurationResolver.cs`
 
-## کاتالوگ
+`FeatureAffect` فقط برای سازگاری با کدهای خارجی نگه داشته شده است؛ مسیر فعال از
+`FeatureExtension` و `ConfigurationResolver` استفاده می‌کند. metadata داخلی `Affects`
+و `Extensions` با `JsonIgnore` علامت‌گذاری شده‌اند تا به payload API اضافه نشوند.
 
-- `Infrastructure/Configuration/FeatureCatalog.cs`: همه **169 factory فعال** فیچرها.
-- `Infrastructure/Configuration/PspConfigurationCatalog.cs`: ترکیب **5 PSP** و
-  **298 ارجاع فیچر**.
-- `AssignCardsToMarket` در FeatureCatalog ثبت شده اما به PSP نسبت داده نشده است.
-- `TestFeature` چون تمام فایل آن commented است، factory فعال محسوب نمی‌شود.
-- دو ارجاع ناموجود `CardIssuanceFeature.CreateCardIssuanceFeature` و
-  `CardIssuanceFeature.CreateParentChildFeature` در PEC طبق تصمیم کاربر حذف شده‌اند.
+## داده‌های حذف‌شده از کد
 
-استراتژی‌های قدیمی configuration و `FeatureComposer` حذف شده‌اند. `FeatureAffect`
-فقط برای سازگاری با کدهای قدیمی نگه داشته شده است؛ مسیر جدید از `FeatureExtension`
-و `ConfigurationResolver` استفاده می‌کند. metadata داخلی `Affects` و `Extensions`
-با `JsonIgnore` علامت‌گذاری شده‌اند تا به payload API اضافه نشوند.
+کاتالوگ‌های در-memory، factoryهای سخت‌کد شده و navigation strategies قدیمی از پروژه
+runtime حذف شده‌اند. داده اولیه تنها در seed versioned بالا قرار دارد. دو ارجاع
+ناموجود `CardIssuanceFeature.CreateCardIssuanceFeature` و
+`CardIssuanceFeature.CreateParentChildFeature` در PEC طبق تصمیم کاربر وارد seed
+نشده‌اند.
 
-## اعتبارسنجی فعلی
+## اعتبارسنجی
 
-- tree-sitter-c-sharp: **242 فایل C#، بدون syntax error**.
-- پنج پروژه در solution وجود دارد؛ هر فایل C# دقیقاً متعلق به یک پروژه است و
-  گراف ProjectReferenceها بدون cycle است.
-- بررسی استاتیک usingها: صفر unresolved و صفر forbidden cross-layer using.
-- **169 تعریف، 298 ارجاع، 168 factory ارجاع‌شده، صفر ارجاع missing**.
-- همه **172 ارجاع fully-qualified** به نوع/متد موجود در Infrastructure بررسی شده‌اند.
-- **20 گروه PSP/module** با نسخه اولیه مقایسه شده‌اند؛ فقط دو حذف PEC موردخواست
-  کاربر اعمال شده است.
-- .NET SDK در محیط در دسترس نیست؛ بنابراین `dotnet build` و تست runtime انجام
-  نشده است و سازگاری runtime API باید در CI یا محیط .NET تأیید شود.
+- seed-only reconstruction و تمام configuration/navigation baselines برای پنج client
+  با نتیجه یکسان مقایسه شدند.
+- EF smoke test: 5 PSP، 8 service، 20 PSP-service، 20 module، 169 definition،
+  298 assignment و 5 navigation؛ اجرای مجدد seed بدون تغییر تعداد rows.
+- controller smoke test: همه routeهای config/navigation پنج client، سه route ستون و
+  Swagger JSON/UI پاسخ `200` و JSON معادل baseline دادند.
+- round-trip تمام ۱۶۹ definition و payloadهای AddField، AddContextAction،
+  ModifyValidator و FeatureAffect بدون تغییر نتیجه انجام شد.
+- migration Designer هفت entity target را ساخت؛ snapshot از نظر جدولها،
+  propertyها و foreign keyها با مدل runtime بررسی شد و عملیات Up/Down و اجرای
+  مجدد seed بدون خطا بودند.
+- یک build کامل پنج پروژه در validation copy با SDK .NET 10 و sourceهای EF Core
+  8.0.20 Core/Relational/InMemory انجام شد؛ provider SQL Server در این محیط با
+  stand-in compile-only استفاده شد و تست integration روی SQL Server انجام نشده است.
+  برای تأیید نهایی، restore/build واقعی `net8.0` و تست روی SQL Server در محیطی که
+  NuGet و SQL Server در دسترس باشند لازم است.
