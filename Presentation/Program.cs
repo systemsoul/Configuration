@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 using Configuration.Infrastructure.Extensions;
+using Configuration.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 
@@ -110,6 +111,10 @@ builder.Services.AddSwaggerGen(cfg =>
 // });
 
 var app = builder.Build();
+
+// Apply Code First migrations and the initial seed when a SQL Server connection
+// is configured. Set Database:AutoInitialize=false to run them manually instead.
+await ConfigurationDatabaseInitializer.InitializeAsync(app.Services, builder.Configuration);
 
 app.UseCors();
 app.UseSwagger();

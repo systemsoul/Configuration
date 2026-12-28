@@ -10,12 +10,12 @@ namespace Configuration.Application.Services;
 /// </summary>
 public sealed class ConfigProvider : IConfigProvider
 {
-    private readonly IPspConfigurationCatalog _catalog;
+    private readonly IConfigurationCatalog _catalog;
     private readonly IConfigurationResolver _resolver;
     private readonly IConfigCustomizationService _customizationService;
 
     public ConfigProvider(
-        IPspConfigurationCatalog catalog,
+        IConfigurationCatalog catalog,
         IConfigurationResolver resolver,
         IConfigCustomizationService customizationService)
     {
@@ -27,7 +27,7 @@ public sealed class ConfigProvider : IConfigProvider
 
     public Config GetConfig(string clientName)
     {
-        var config = _catalog.Build(clientName);
+        var config = _catalog.Get(clientName);
         var resolved = _resolver.Resolve(config);
 
         _customizationService.Customize(resolved.Configuration.Modules);

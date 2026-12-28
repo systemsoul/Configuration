@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Configuration;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Configuration.Application.Configuration;
 using Configuration.Application.Customization;
@@ -9,8 +10,8 @@ using Configuration.Application.Services;
 using Configuration.Infrastructure.Configuration;
 using Configuration.Infrastructure.Configurations;
 using Configuration.Infrastructure.Customization;
+using Configuration.Infrastructure.Persistence;
 using Configuration.Infrastructure.Services;
-using Configuration.Infrastructure.Strategies.Navigation;
 
 namespace Configuration.Infrastructure.Extensions;
 
@@ -35,21 +36,30 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IConfigCustomizationHandler, ColumnCustomizationHandler>();
         services.AddScoped<IConfigCustomizationService, ConfigCustomizationService>();
 
-        // Configuration catalog and resolver. The catalogs are in-memory adapters,
-        // not a database repository or a database abstraction.
-        services.AddSingleton<IFeatureCatalog, FeatureCatalog>();
-        services.AddSingleton<IPspConfigurationCatalog, PspConfigurationCatalog>();
-        services.AddSingleton<IPspMetadataProvider, PspRegistry>();
-        services.AddSingleton<IConfigurationResolver, ConfigurationResolver>();
-        services.AddScoped<IConfigProvider, ConfigProvider>();
+        var connectionString = configuration.GetConnectionString("Configuration");
+        services.AddDbContext<ConfigurationDbContext>(options =>
+        {
+            if (string.IsNullOrWhiteSpace(connectionString))
+            {
+                throw new InvalidOperationException(
+                    "Configure the SQL Server connection string as 'ConnectionStrings:Configuration' " +
+                    "or the ConnectionStrings__Configuration environment variable.");
+            }
 
-        // Navigation strategies and provider
-        services.AddSingleton<IClientNavigationStrategy, IranKishNavigationStrategy>();
-        services.AddSingleton<IClientNavigationStrategy, PnaNavigationStrategy>();
-        services.AddSingleton<IClientNavigationStrategy, BNPLPnaNavigationStrategy>();
-        services.AddSingleton<IClientNavigationStrategy, PecNavigationStrategy>();
-        services.AddSingleton<IClientNavigationStrategy, RefahNavigationStrategy>();
-        services.AddSingleton<INavigationProvider, NavigationProvider>();
+            options.UseSqlServer(
+                connectionString,
+                sql => sql.MigrationsAssembly(typeof(ConfigurationDbContext).Assembly.FullName));
+        });
+
+        // Database-backed configuration catalog and resolver.
+        services.AddScoped<IConfigurationCatalog, DatabaseConfigurationCatalog>();
+        services.AddScoped<IPspMetadataProvider, DatabasePspMetadataProvider>();
+        services.AddScoped<IConfigurationResolver, ConfigurationResolver>();
+        services.AddScoped<IConfigProvider, ConfigProvider>();
+        services.AddScoped<ConfigurationDatabaseSeeder>();
+
+        // Database-backed navigation provider.
+        services.AddScoped<INavigationProvider, DatabaseNavigationProvider>();
 
         // Feature column service
         services.AddScoped<IFeatureColumnService, FeatureColumnService>();
