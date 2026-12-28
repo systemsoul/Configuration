@@ -1,4 +1,4 @@
-namespace Intek_BackofficeConfig.Domain;
+namespace Configuration.Domain;
 
 /// <summary>
 /// ارتباط یک PSP با یک Service و وضعیت فعال بودن آن برای این PSP.
@@ -13,5 +13,5 @@ public sealed class PspService
 
     public bool IsEnabled { get; set; }
 
-    public IList<global::Intek_BackofficeConfig.Domain.Module> Modules { get; set; } = new List<global::Intek_BackofficeConfig.Domain.Module>();
+    public IList<global::Configuration.Domain.Module> Modules { get; set; } = new List<global::Configuration.Domain.Module>();
 }

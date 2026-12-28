@@ -1,6 +1,6 @@
-﻿using Intek_BackofficeConfig.Contracts.Models.Table;
+﻿using Configuration.Contracts.Models.Table;
 
-namespace Intek_BackofficeConfig.Application.Ports;
+namespace Configuration.Application.Ports;
 
 public interface IFeatureColumnService
 {

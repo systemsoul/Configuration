@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Application.Ports;
+﻿namespace Configuration.Application.Ports;
 
 public interface ICurrentUserProvider
 {

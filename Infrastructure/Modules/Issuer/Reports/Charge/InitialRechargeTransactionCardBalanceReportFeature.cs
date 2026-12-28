@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Issuer.Reports.Charge;
+﻿namespace Configuration.Infrastructure.Modules.Issuer.Reports.Charge;
 
 public static class InitialRechargeTransactionCardBalanceReportFeature
 {

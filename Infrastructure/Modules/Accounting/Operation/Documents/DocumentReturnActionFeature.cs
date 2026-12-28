@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Accounting.Operation.Documents;
+﻿namespace Configuration.Infrastructure.Modules.Accounting.Operation.Documents;
 
 public static class DocumentReturnActionFeature
 {

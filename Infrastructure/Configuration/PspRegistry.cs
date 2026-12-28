@@ -1,7 +1,7 @@
-using Intek_BackofficeConfig.Application.Configuration;
-using Intek_BackofficeConfig.Domain;
+using Configuration.Application.Configuration;
+using Configuration.Domain;
 
-namespace Intek_BackofficeConfig.Infrastructure.Configuration;
+namespace Configuration.Infrastructure.Configuration;
 
 /// <summary>
 /// In-memory PSP/service metadata adapter. It is not a database repository.

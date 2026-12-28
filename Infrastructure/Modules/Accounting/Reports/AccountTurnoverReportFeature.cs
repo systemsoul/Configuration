@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Accounting.Reports;
+﻿namespace Configuration.Infrastructure.Modules.Accounting.Reports;
 
 /// <summary>
 /// گزارش گردش حساب

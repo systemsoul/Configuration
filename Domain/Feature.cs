@@ -1,6 +1,6 @@
-using Intek_BackofficeConfig.Contracts.Models;
+using Configuration.Contracts.Models;
 
-namespace Intek_BackofficeConfig.Domain;
+namespace Configuration.Domain;
 
 /// <summary>
 /// فیچر؛ کوچک‌ترین واحد قابل پیکربندی که به یک Module تعلق دارد.
@@ -17,7 +17,7 @@ public sealed class Feature
 
     public bool IsEnabled { get; set; }
 
-    public global::Intek_BackofficeConfig.Domain.Module Module { get; set; } = default!;
+    public global::Configuration.Domain.Module Module { get; set; } = default!;
 
     /// <summary>پیکربندی اختصاصی این فیچر (مفهوم Feature Configuration)</summary>
     public FeatureConfiguration Configuration { get; set; } = new();

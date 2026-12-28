@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Security;
+﻿namespace Configuration.Infrastructure.Modules.Security;
 
 public static class RoleFeature
 {

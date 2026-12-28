@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Acquirer.Reports.RefundTxn;
+﻿namespace Configuration.Infrastructure.Modules.Acquirer.Reports.RefundTxn;
 
 public static class RefundTxnFeature
 {

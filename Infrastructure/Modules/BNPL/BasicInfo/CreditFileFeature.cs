@@ -1,4 +1,4 @@
-namespace Intek_BackofficeConfig.Infrastructure.Modules.BNPL.BasicInfo;
+namespace Configuration.Infrastructure.Modules.BNPL.BasicInfo;
 
 public static class CreditFileFeature
 {

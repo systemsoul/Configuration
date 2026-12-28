@@ -1,7 +1,7 @@
-﻿using Intek_BackofficeConfig.Contracts.Models.Form;
+﻿using Configuration.Contracts.Models.Form;
 using Newtonsoft.Json;
 
-namespace Intek_BackofficeConfig.Contracts.Models;
+namespace Configuration.Contracts.Models;
 
 /// <summary>
 /// قرارداد API فیچر. خواص پیکربندی در FeatureConfiguration تعریف شده‌اند

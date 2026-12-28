@@ -1,8 +1,8 @@
-﻿using Intek_BackofficeConfig.Application.Configuration;
-using Intek_BackofficeConfig.Application.Ports;
-using Intek_BackofficeConfig.Contracts.Models;
+﻿using Configuration.Application.Configuration;
+using Configuration.Application.Ports;
+using Configuration.Contracts.Models;
 
-namespace Intek_BackofficeConfig.Application.Services;
+namespace Configuration.Application.Services;
 
 /// <summary>
 /// Application use case for resolving and customizing a PSP configuration.

@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Issuer.CardOperation.CardCharge;
+﻿namespace Configuration.Infrastructure.Modules.Issuer.CardOperation.CardCharge;
 
 public static class ChargeRequestFeature
 {

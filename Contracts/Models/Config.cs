@@ -1,6 +1,6 @@
 ﻿
 
-namespace Intek_BackofficeConfig.Contracts.Models;
+namespace Configuration.Contracts.Models;
 
 public sealed class Config
 {

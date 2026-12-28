@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Accounting.Operation.Accounts;
+﻿namespace Configuration.Infrastructure.Modules.Accounting.Operation.Accounts;
 
 public static class AccountFeature
 {

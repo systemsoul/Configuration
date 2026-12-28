@@ -1,8 +1,8 @@
-using ApiConfig = Intek_BackofficeConfig.Contracts.Models.Config;
-using ApiFeature = Intek_BackofficeConfig.Contracts.Models.Feature;
-using ApiModule = Intek_BackofficeConfig.Contracts.Models.Module;
+using ApiConfig = Configuration.Contracts.Models.Config;
+using ApiFeature = Configuration.Contracts.Models.Feature;
+using ApiModule = Configuration.Contracts.Models.Module;
 
-namespace Intek_BackofficeConfig.Application.Configuration;
+namespace Configuration.Application.Configuration;
 
 /// <summary>
 /// مفهوم ۳: Configuration Resolver.

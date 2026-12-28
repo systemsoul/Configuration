@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Issuer.Reports.Other;
+﻿namespace Configuration.Infrastructure.Modules.Issuer.Reports.Other;
 
 /// <summary>
 /// گزارش سود ناشی از رسوب

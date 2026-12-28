@@ -1,6 +1,6 @@
-using Intek_BackofficeConfig.Domain;
+using Configuration.Domain;
 
-namespace Intek_BackofficeConfig.Application.Configuration;
+namespace Configuration.Application.Configuration;
 
 /// <summary>
 /// Provides PSP/service metadata without exposing an infrastructure registry

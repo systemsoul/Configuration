@@ -1,9 +1,9 @@
 ﻿using Microsoft.Extensions.Options;
-using Intek_BackofficeConfig.Application.Customization.Options;
-using Intek_BackofficeConfig.Application.Ports;
-using Intek_BackofficeConfig.Contracts.Models.Customization;
+using Configuration.Application.Customization.Options;
+using Configuration.Application.Ports;
+using Configuration.Contracts.Models.Customization;
 
-namespace Intek_BackofficeConfig.Infrastructure.Customization;
+namespace Configuration.Infrastructure.Customization;
 
 public sealed class CustomizationGroupProvider : ICustomizationGroupProvider
 {

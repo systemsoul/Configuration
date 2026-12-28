@@ -1,6 +1,6 @@
-﻿using Intek_BackofficeConfig.Contracts.Models.Navigations;
+﻿using Configuration.Contracts.Models.Navigations;
 
-namespace Intek_BackofficeConfig.Infrastructure.Strategies.Navigation;
+namespace Configuration.Infrastructure.Strategies.Navigation;
 
 public class BNPLPnaNavigationStrategy : IClientNavigationStrategy
 {

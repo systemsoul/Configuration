@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Acquirer.Refunds;
+﻿namespace Configuration.Infrastructure.Modules.Acquirer.Refunds;
 
 public static class RefundFeature
 {

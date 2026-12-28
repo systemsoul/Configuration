@@ -1,12 +1,12 @@
-using Intek_BackofficeConfig.Application.Configuration;
-using Intek_BackofficeConfig.Contracts.Models;
-using Intek_BackofficeConfig.Contracts.Models.Form;
-using ApiConfig = Intek_BackofficeConfig.Contracts.Models.Config;
-using ApiFeature = Intek_BackofficeConfig.Contracts.Models.Feature;
-using ApiModule = Intek_BackofficeConfig.Contracts.Models.Module;
-using Domain = Intek_BackofficeConfig.Domain;
+using Configuration.Application.Configuration;
+using Configuration.Contracts.Models;
+using Configuration.Contracts.Models.Form;
+using ApiConfig = Configuration.Contracts.Models.Config;
+using ApiFeature = Configuration.Contracts.Models.Feature;
+using ApiModule = Configuration.Contracts.Models.Module;
+using Domain = Configuration.Domain;
 
-namespace Intek_BackofficeConfig.Infrastructure.Configuration;
+namespace Configuration.Infrastructure.Configuration;
 
 /// <summary>
 /// پیاده‌سازی Configuration Resolver.

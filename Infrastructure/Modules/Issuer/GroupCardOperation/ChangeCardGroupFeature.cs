@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Issuer.GroupCardOperation;
+﻿namespace Configuration.Infrastructure.Modules.Issuer.GroupCardOperation;
 
 public static class ChangeCardGroupFeature
 {

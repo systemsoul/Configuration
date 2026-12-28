@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Issuer.Reports.Issuance;
+﻿namespace Configuration.Infrastructure.Modules.Issuer.Reports.Issuance;
 
 /// <summary>
 /// گزارش سرجمع صدور به تفکیک

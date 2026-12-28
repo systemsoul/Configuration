@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Issuer.BasicInfo;
+﻿namespace Configuration.Infrastructure.Modules.Issuer.BasicInfo;
 
 public static class BackupSegmentFeature
 {

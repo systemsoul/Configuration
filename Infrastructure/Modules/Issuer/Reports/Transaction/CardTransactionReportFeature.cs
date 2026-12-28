@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Issuer.Reports.Transaction;
+﻿namespace Configuration.Infrastructure.Modules.Issuer.Reports.Transaction;
 
 /// <summary>
 /// گزارش تراکنش کارت

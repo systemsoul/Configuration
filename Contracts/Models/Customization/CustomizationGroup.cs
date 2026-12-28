@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Contracts.Models.Customization;
+﻿namespace Configuration.Contracts.Models.Customization;
 
 
 public sealed class CustomizationGroup

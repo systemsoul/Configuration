@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Issuer.CardOperation;
+﻿namespace Configuration.Infrastructure.Modules.Issuer.CardOperation;
 
 public static class IssuancePrimaryPasswordActionFeature
 {

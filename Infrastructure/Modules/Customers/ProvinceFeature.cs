@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Customers;
+﻿namespace Configuration.Infrastructure.Modules.Customers;
 
 public static class ProvinceFeature
 {

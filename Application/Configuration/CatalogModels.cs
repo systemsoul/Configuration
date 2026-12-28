@@ -1,6 +1,6 @@
-using ApiFeature = Intek_BackofficeConfig.Contracts.Models.Feature;
+using ApiFeature = Configuration.Contracts.Models.Feature;
 
-namespace Intek_BackofficeConfig.Application.Configuration;
+namespace Configuration.Application.Configuration;
 
 /// <summary>
 /// تعریف یک فیچر و factory سازنده پیکربندی آن.

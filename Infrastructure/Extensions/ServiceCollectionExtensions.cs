@@ -1,18 +1,18 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Intek_BackofficeConfig.Application.Configuration;
-using Intek_BackofficeConfig.Application.Customization;
-using Intek_BackofficeConfig.Application.Customization.Handler;
-using Intek_BackofficeConfig.Application.Customization.Options;
-using Intek_BackofficeConfig.Application.Ports;
-using Intek_BackofficeConfig.Application.Services;
-using Intek_BackofficeConfig.Infrastructure.Configuration;
-using Intek_BackofficeConfig.Infrastructure.Configurations;
-using Intek_BackofficeConfig.Infrastructure.Customization;
-using Intek_BackofficeConfig.Infrastructure.Services;
-using Intek_BackofficeConfig.Infrastructure.Strategies.Navigation;
+using Configuration.Application.Configuration;
+using Configuration.Application.Customization;
+using Configuration.Application.Customization.Handler;
+using Configuration.Application.Customization.Options;
+using Configuration.Application.Ports;
+using Configuration.Application.Services;
+using Configuration.Infrastructure.Configuration;
+using Configuration.Infrastructure.Configurations;
+using Configuration.Infrastructure.Customization;
+using Configuration.Infrastructure.Services;
+using Configuration.Infrastructure.Strategies.Navigation;
 
-namespace Intek_BackofficeConfig.Infrastructure.Extensions;
+namespace Configuration.Infrastructure.Extensions;
 
 public static class ServiceCollectionExtensions
 {

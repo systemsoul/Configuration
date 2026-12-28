@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 
-// namespace Intek_BackofficeConfig.Presentation.Controllers;
+// namespace Configuration.Presentation.Controllers;
 //
 // [Route("api/[controller]")]
 // [ApiController]

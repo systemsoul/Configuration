@@ -1,6 +1,6 @@
-﻿using Intek_BackofficeConfig.Contracts.Models.Navigations;
+﻿using Configuration.Contracts.Models.Navigations;
 
-namespace Intek_BackofficeConfig.Application.Ports;
+namespace Configuration.Application.Ports;
 
 public interface INavigationProvider
 {

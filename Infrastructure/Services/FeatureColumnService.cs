@@ -1,9 +1,9 @@
-﻿using Intek_BackofficeConfig.Application.Ports;
-using Intek_BackofficeConfig.Contracts.Models.Table;
-using Intek_BackofficeConfig.Infrastructure.Configurations;
+﻿using Configuration.Application.Ports;
+using Configuration.Contracts.Models.Table;
+using Configuration.Infrastructure.Configurations;
 using Microsoft.Extensions.Options;
 
-namespace Intek_BackofficeConfig.Infrastructure.Services;
+namespace Configuration.Infrastructure.Services;
 
 public sealed class FeatureColumnService : IFeatureColumnService
 {

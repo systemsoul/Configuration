@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Acquirer.Merchants;
+﻿namespace Configuration.Infrastructure.Modules.Acquirer.Merchants;
 
 public static class FitDetailFeature
 {

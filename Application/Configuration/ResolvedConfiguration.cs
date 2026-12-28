@@ -1,7 +1,7 @@
-using ApiConfig = Intek_BackofficeConfig.Contracts.Models.Config;
-using Domain = Intek_BackofficeConfig.Domain;
+using ApiConfig = Configuration.Contracts.Models.Config;
+using Domain = Configuration.Domain;
 
-namespace Intek_BackofficeConfig.Application.Configuration;
+namespace Configuration.Application.Configuration;
 
 /// <summary>
 /// نتیجه resolver: گراف دامنه و DTO سازگار با API فعلی.

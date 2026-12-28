@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Infrastructure.Modules.Accounting.Operation.Funds;
+﻿namespace Configuration.Infrastructure.Modules.Accounting.Operation.Funds;
 
 public static class ChargeFundFeature
 {
