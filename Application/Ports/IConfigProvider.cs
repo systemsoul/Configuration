@@ -1,7 +1,7 @@
 ﻿
-namespace Configuration.Application.Ports;
-
 using Configuration.Contracts.Models;
+
+namespace Configuration.Application.Ports;
 
 public interface IConfigProvider
 {
