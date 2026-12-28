@@ -1,8 +1,0 @@
-# .NET build outputs
-bin/
-obj/
-TestResults/
-
-# Visual Studio / editor state
-.vs/
-.vscode/

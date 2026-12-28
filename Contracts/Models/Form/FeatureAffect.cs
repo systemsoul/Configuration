@@ -1,4 +1,4 @@
-﻿namespace Configuration.Contracts.Models.Form;
+﻿namespace Intek_BackofficeConfig.Contracts.Models.Form;
 
 public sealed class FeatureAffect
 {

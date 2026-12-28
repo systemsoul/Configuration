@@ -1,4 +1,4 @@
-﻿namespace Configuration.Contracts.Models;
+﻿namespace Intek_BackofficeConfig.Contracts.Models;
 
 public sealed class Module
 {
