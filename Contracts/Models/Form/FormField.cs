@@ -1,6 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 
-namespace Configuration.Contracts.Models.Form;
+namespace Intek_BackofficeConfig.Contracts.Models.Form;
 
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "$type")]
 [JsonDerivedType(typeof(FormField), typeDiscriminator: "simple")]
@@ -14,7 +14,7 @@ public abstract class FormElement
     public object? DefaultValue { get; init; } // مقدار پیش‌فرض
 
     [Newtonsoft.Json.JsonConverter(typeof(ValidatorListConverter))]
-    public List<Validator>? Validators { get; set; } // ولیدیتورها
+    public List<Validator>? Validators { get; init; } // ولیدیتورها
 }
 
 public sealed class FormField : FormElement;

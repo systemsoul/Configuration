@@ -1,4 +1,4 @@
-﻿namespace Configuration.Contracts.Models.Searchbox;
+﻿namespace Intek_BackofficeConfig.Contracts.Models.Searchbox;
 
 public sealed class SearchBoxConfig
 {

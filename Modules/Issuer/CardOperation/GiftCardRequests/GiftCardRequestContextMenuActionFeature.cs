@@ -1,0 +1,43 @@
+﻿namespace Intek_BackofficeConfig.Modules.Issuer.CardOperation.GiftCardRequests;
+
+public static class GiftCardRequestContextMenuActionFeature
+{
+    public static Feature Create()
+    {
+        return new Feature
+        {
+            FeatureName = "GiftCardRequestDetailAction",
+            Enabled = true,
+            ColumnConfigs = Columns(),
+            Affects = new List<FeatureAffect>()
+            {
+                new FeatureAffect()
+                {
+                    TargetFeature = "GiftCardRequest",
+                    Type = AffectType.AddContextAction,
+                    Payload = new List<object>
+                    {
+                        new ContextMenuAction
+                        {
+                            ActionName = "RequestDetail",
+                        }
+                    }
+                }
+            }
+        };
+    }
+
+    private static List<ColumnConfig> Columns() => new List<ColumnConfig>()
+    {
+        new ColumnConfig
+        {
+            Key = "cardNo",
+            DisplayName = "شماره کارت",
+        },
+        new ColumnConfig
+        {
+            Key = "amount",
+            DisplayName = "مبلغ",
+        },
+    };
+}

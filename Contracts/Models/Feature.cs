@@ -1,23 +1,27 @@
-﻿using Configuration.Contracts.Models.Form;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 
-namespace Configuration.Contracts.Models;
+namespace Intek_BackofficeConfig.Contracts.Models;
 
-/// <summary>
-/// قرارداد API فیچر. خواص پیکربندی در FeatureConfiguration تعریف شده‌اند
-/// تا مفهوم پیکربندی فیچر از قرارداد حمل‌ونقل جدا بماند.
-/// </summary>
-public sealed class Feature : FeatureConfiguration
+public sealed class Feature
 {
-    /// <summary>
-    /// سازگاری موقت با کدهای قدیمی. همه فیچرهای داخلی به Extensions مهاجرت کرده‌اند.
-    /// </summary>
-    [JsonIgnore]
-    [System.Text.Json.Serialization.JsonIgnore]
-    public List<FeatureAffect>? Affects { get; init; } = new();
+    public string FeatureName { get; init; }
 
-    /// <summary>افزونه‌هایی که این فیچر روی فیچرهای دیگر اعمال می‌کند</summary>
+    public bool Enabled { get; init; }
+
+    public List<SearchBoxConfig>? SearchBoxConfigs { get; init; } = new List<SearchBoxConfig>();
+
+    public FormConfig? FormConfig { get; init; }
+
+    public IList<ColumnConfig>? ColumnConfigs { get; set; } = new List<ColumnConfig>();
+
+
+    // برای اکشن‌ها (ContextMenu)
+    public List<ContextMenuAction>? ContextMenuActions { get; init; } = new();
+
+    // روابط بین فیچرها (وابستگی‌ها یا تأثیرات)
+
     [JsonIgnore]
-    [System.Text.Json.Serialization.JsonIgnore]
-    public List<FeatureExtension>? Extensions { get; init; } = new();
+    public List<FeatureAffect>? Affects { get; init; } = new();
+    
+   // public ExportValidationConfig? ExportValidation { get; set; }
 }
