@@ -42,7 +42,7 @@ public interface IConfigurationSeeder
     Task SeedAsync(CancellationToken cancellationToken = default);
 }
 
-internal sealed class ConfigurationSeeder : IConfigurationSeeder
+public sealed class ConfigurationSeeder : IConfigurationSeeder
 {
     private readonly ConfigurationDbContext _db;
     private readonly IReadOnlyDictionary<string, IClientConfigStrategy> _strategies;

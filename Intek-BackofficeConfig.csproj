@@ -22,8 +22,14 @@
   <ItemGroup>
     <Compile Remove="Domain/**/*.cs" />
     <Compile Remove="Application/**/*.cs" />
+    <Compile Remove="Infrastructure/**/*.cs" />
+    <Compile Remove="Presentation/**/*.cs" />
+    <Compile Remove="Contracts/**/*.cs" />
+    <Compile Remove="Abstraction/**/*.cs" />
     <ProjectReference Include="Domain/Configuration.Domain.csproj" />
     <ProjectReference Include="Application/Configuration.Application.csproj" />
+    <ProjectReference Include="Infrastructure/Configuration.Infrastructure.csproj" />
+    <ProjectReference Include="Presentation/Configuration.Presentation.csproj" />
   </ItemGroup>
 
   <ItemGroup>

@@ -1,4 +1,5 @@
-﻿namespace Intek_BackofficeConfig.Contracts.Models.Customization;
+﻿using Intek_BackofficeConfig.Contracts.Models;
+namespace Intek_BackofficeConfig.Contracts.Models.Customization;
 
 public interface IConfigCustomizationHandler
 {

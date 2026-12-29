@@ -1,4 +1,6 @@
-﻿using Intek_BackofficeConfig.Application.Configuration;
+﻿using Intek_BackofficeConfig.Contracts.Provider;
+using Intek_BackofficeConfig.Contracts.Models.Table;
+using Intek_BackofficeConfig.Application.Configuration;
 using Intek_BackofficeConfig.Infrastructure.Adapters;
 using Intek_BackofficeConfig.Infrastructure.Configurations;
 using Microsoft.Extensions.Options;

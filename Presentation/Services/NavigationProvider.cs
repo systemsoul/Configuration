@@ -1,4 +1,5 @@
-﻿using Intek_BackofficeConfig.Contracts.Models.Navigations;
+﻿using Intek_BackofficeConfig.Contracts.Strategies;
+using Intek_BackofficeConfig.Contracts.Models.Navigations;
 using INavigationProvider = Intek_BackofficeConfig.Contracts.Provider.INavigationProvider;
 
 namespace Intek_BackofficeConfig.Services;
