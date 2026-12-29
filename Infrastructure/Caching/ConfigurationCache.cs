@@ -3,14 +3,6 @@ using Intek_BackofficeConfig.Application.Configuration;
 
 namespace Intek_BackofficeConfig.Infrastructure.Caching;
 
-public interface IConfigurationCache
-{
-    bool TryGet(string key, out FeatureConfigurationDto? value);
-    void Set(string key, FeatureConfigurationDto value);
-    void InvalidateFeature(string pspCode, string moduleCode, string featureCode);
-    void InvalidatePsp(string pspCode);
-}
-
 // A small installation-local cache. If the cache becomes shared between PSPs,
 // PspCode is already part of every key, so no cross-tenant entries can leak.
 public sealed class ConfigurationCache : IConfigurationCache
@@ -50,7 +42,7 @@ public sealed class ConfigurationCache : IConfigurationCache
     }
 
     public static string BuildKey(string pspCode, string moduleCode, string featureCode)
-        => $"psp:{pspCode}:module:{moduleCode}:feature-configuration:{featureCode}";
+        => ConfigurationCacheKey.BuildKey(pspCode, moduleCode, featureCode);
 
     private sealed record CacheEntry(FeatureConfigurationDto Value, DateTime ExpiresAtUtc);
 }

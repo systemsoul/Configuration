@@ -1,7 +1,7 @@
-﻿using Intek_BackofficeConfig.Application.Customization;
-using Intek_BackofficeConfig.Application.Customization.Handler;
-using Intek_BackofficeConfig.Application.Customization.Options;
-using Intek_BackofficeConfig.Application.Customization.Provider;
+﻿using Intek_BackofficeConfig.Infrastructure.Customization;
+using Intek_BackofficeConfig.Infrastructure.Customization.Handler;
+using Intek_BackofficeConfig.Infrastructure.Customization.Options;
+using Intek_BackofficeConfig.Infrastructure.Customization.Provider;
 using Intek_BackofficeConfig.Application.Configuration;
 using Intek_BackofficeConfig.Contracts.Models.Customization;
 using Intek_BackofficeConfig.Infrastructure.Configurations;

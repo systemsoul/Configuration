@@ -1,4 +1,4 @@
-﻿namespace Intek_BackofficeConfig.Application.Customization.Options;
+﻿namespace Intek_BackofficeConfig.Infrastructure.Customization.Options;
 
 
 public sealed class CustomizationGroupsOptions

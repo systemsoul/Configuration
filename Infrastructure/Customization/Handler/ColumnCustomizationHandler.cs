@@ -1,6 +1,6 @@
 ﻿using Intek_BackofficeConfig.Contracts.Models.Customization;
 
-namespace Intek_BackofficeConfig.Application.Customization.Handler;
+namespace Intek_BackofficeConfig.Infrastructure.Customization.Handler;
 
 public sealed class ColumnCustomizationHandler
     : IConfigCustomizationHandler
