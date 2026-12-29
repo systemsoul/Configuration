@@ -68,6 +68,7 @@ public static class EmployerBillContractFeature
         {
             Key = "contractNumber",
             DisplayName = "شماره قرارداد",
+            ExcludeFromTable = true,
         },
         new ColumnConfig
         {
@@ -99,11 +100,6 @@ public static class EmployerBillContractFeature
         new ColumnConfig
         {
             Key = "fileNumber",
-            ExcludeFromTable = true,
-        },
-        new ColumnConfig
-        {
-            Key = "contractNumber",
             ExcludeFromTable = true,
         },
         new ColumnConfig

@@ -12,8 +12,7 @@ public sealed class PecConfigStrategy : IClientConfigStrategy
         advancedSearch?.ContextMenuActions?.Clear();
         var features = new List<Feature>
         {
-            CardIssuanceFeature.CreateCardIssuanceFeature(),
-            CardIssuanceFeature.CreateParentChildFeature(),
+            // CardIssuanceFeature is not implemented in the legacy source; these entries are omitted.
 
             advancedSearch,
 
@@ -35,7 +34,7 @@ public sealed class PecConfigStrategy : IClientConfigStrategy
             ManaLogFeature.Create(),
         };
 
-        FeatureComposer.ApplyAffects(features);
+        // Extensions are seeded as FeatureExtension records; runtime composition moved to Application.
 
         return new Config
         {

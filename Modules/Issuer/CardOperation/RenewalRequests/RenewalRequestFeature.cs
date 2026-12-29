@@ -149,7 +149,8 @@ public static class RenewalRequestFeature
         {
             Key = "renewalOrCopy",
             DisplayName = "نوع درخواست",
-             Pipe = "card-request-type"
+            Pipe = "card-request-type",
+            ExcludeFromTable = true
         },
         new ColumnConfig
         {
@@ -221,11 +222,6 @@ public static class RenewalRequestFeature
         {
             Key = "status",
             Visibility = false,
-        },
-        new ColumnConfig
-        {
-            Key = "renewalOrCopy",
-            ExcludeFromTable = true,
         },
         new ColumnConfig
         {

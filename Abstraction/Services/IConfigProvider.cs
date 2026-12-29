@@ -1,11 +1,8 @@
-﻿
-namespace Intek_BackofficeConfig.Contracts.Provider;
+﻿namespace Intek_BackofficeConfig.Contracts.Provider;
 
 using Intek_BackofficeConfig.Contracts.Models;
 
 public interface IConfigProvider
 {
-    Config GetConfig(string clientName);
-
-   
+    Task<Config> GetConfigAsync(string clientName, CancellationToken cancellationToken = default);
 }

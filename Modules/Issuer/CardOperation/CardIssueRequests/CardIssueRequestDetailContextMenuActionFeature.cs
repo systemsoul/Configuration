@@ -13,7 +13,7 @@ public static class CardIssueRequestDetailContextMenuActionFeature
             {
                 new FeatureAffect()
                 {
-                    TargetFeature = "CardIssueRequest",
+                    TargetFeature = "Issuer:CardIssueRequest",
                     Type = AffectType.AddContextAction,
                     Payload = new List<object>
                     {

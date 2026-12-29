@@ -25,13 +25,6 @@ public class AssignUserContextMenuFeature
                     },
                     new FormField
                     {
-                        Key = "userType", DefaultValue = null, Validators = new()
-                        {
-                            new RequiredValidator()
-                        }
-                    },
-                    new FormField
-                    {
                         Key = "accessType", DefaultValue = null, Validators = new()
                         {
                             new RequiredValidator()
