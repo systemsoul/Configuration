@@ -1,3 +1,4 @@
+using Intek_BackofficeConfig.Application.Configuration;
 using System.Globalization;
 using Intek_BackofficeConfig.Contracts.Models.Form;
 using Intek_BackofficeConfig.Contracts.Models.Searchbox;
@@ -14,7 +15,7 @@ using LegacySearchField = Intek_BackofficeConfig.Contracts.Models.Searchbox.Sear
 using LegacyValidator = Intek_BackofficeConfig.Contracts.Models.Form.Validator;
 using FormLayoutType = Intek_BackofficeConfig.Domain.Entities.FormLayoutType;
 
-namespace Intek_BackofficeConfig.Application.Configuration;
+namespace Intek_BackofficeConfig.Infrastructure.Adapters;
 
 // Compatibility adapter for the existing /api/configs and /api/columns
 // consumers. New consumers should use FeatureConfigurationDto directly.

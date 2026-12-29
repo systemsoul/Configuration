@@ -1,8 +1,8 @@
 ﻿using Microsoft.Extensions.Options;
-using Intek_BackofficeConfig.Application.Customization.Options;
+using Intek_BackofficeConfig.Infrastructure.Customization.Options;
 using Intek_BackofficeConfig.Contracts.Models.Customization;
 
-namespace Intek_BackofficeConfig.Application.Customization.Provider;
+namespace Intek_BackofficeConfig.Infrastructure.Customization.Provider;
 
 public sealed class CustomizationGroupProvider : ICustomizationGroupProvider
 {

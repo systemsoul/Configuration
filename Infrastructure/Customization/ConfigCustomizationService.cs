@@ -1,7 +1,7 @@
 ﻿using Intek_BackofficeConfig.Contracts.Models;
 using Intek_BackofficeConfig.Contracts.Models.Customization;
 
-namespace Intek_BackofficeConfig.Application.Customization;
+namespace Intek_BackofficeConfig.Infrastructure.Customization;
 
 public sealed class ConfigCustomizationService : IConfigCustomizationService
 {

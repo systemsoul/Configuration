@@ -20,6 +20,13 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Remove="Domain/**/*.cs" />
+    <Compile Remove="Application/**/*.cs" />
+    <ProjectReference Include="Domain/Configuration.Domain.csproj" />
+    <ProjectReference Include="Application/Configuration.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Folder Include="Modules\Monitoring\" />
   </ItemGroup>
 
