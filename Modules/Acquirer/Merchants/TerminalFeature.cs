@@ -266,6 +266,7 @@ public static class TerminalFeature
             Key = "merchant.persianName",
             DisplayName = "نام پذیرنده",
             Sortable = false,
+            ExcludeFromTable = true,
         },
      
         new ColumnConfig
@@ -309,7 +310,6 @@ public static class TerminalFeature
         },
         new ColumnConfig { Key = "bankAccount.id", ExcludeFromTable = true },
         new ColumnConfig { Key = "terminalGroup.id", ExcludeFromTable = true },
-        new ColumnConfig { Key = "merchant.persianName", ExcludeFromTable = true },
         new ColumnConfig { Key = "terminalCapability.providerId", ExcludeFromTable = true },
         new ColumnConfig { Key = "terminalCapability.voucherPoolId", ExcludeFromTable = true },
         new ColumnConfig { Key = "terminalCapability.txnContactInfo.id", ExcludeFromTable = true },
@@ -387,7 +387,6 @@ public static class TerminalFeature
         new ColumnConfig { Key = "terminalQrConfig.txnConfirmType", ExcludeFromTable = true },
         new ColumnConfig { Key = "terminalQrConfig.waitTime", ExcludeFromTable = true },
         new ColumnConfig { Key = "terminalTypeCode", ExcludeFromTable = true },
-        new ColumnConfig { Key = "marketType", ExcludeFromTable = true },
         new ColumnConfig { Key = "shaparakRequestPriority", ExcludeFromTable = true },
     };
 }

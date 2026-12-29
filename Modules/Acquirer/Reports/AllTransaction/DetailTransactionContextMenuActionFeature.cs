@@ -283,7 +283,8 @@ public class DetailTransactionContextMenuActionFeature
     new ColumnConfig
     {
         Key = "businessDate",
-        Visibility = false
+        Visibility = false,
+        Pipe = "date"
     },
     new ColumnConfig
     {
@@ -324,22 +325,7 @@ public class DetailTransactionContextMenuActionFeature
     // ---------- فیلدهای جدید که در Query گراف هستند ولی در کلاس نبودند ----------
     new ColumnConfig
     {
-        Key = "responseCodeObject.rspTitle",
-        Visibility = false
-    },
-    new ColumnConfig
-    {
-        Key = "responseCodeObject.respPersianTitle",
-        Visibility = false
-    },
-    new ColumnConfig
-    {
         Key = "internalReasonCode",
-        Visibility = false
-    },
-    new ColumnConfig
-    {
-        Key = "panTruncated",
         Visibility = false
     },
     new ColumnConfig
@@ -407,12 +393,6 @@ public class DetailTransactionContextMenuActionFeature
     {
         Key = "pAdditionalData",
         Visibility = false
-    },
-    new ColumnConfig
-    {
-        Key = "businessDate",
-        Visibility = false,
-        Pipe = "date"
     },
     new ColumnConfig
     {

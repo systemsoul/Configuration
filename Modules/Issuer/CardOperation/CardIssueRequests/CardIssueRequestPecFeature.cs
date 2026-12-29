@@ -162,8 +162,7 @@ public static class CardIssueRequestPecFeature
         new ColumnConfig { Key = "cardIssueRequestDetails.cardNo", ExcludeFromTable = true },
         new ColumnConfig { Key = "cardIssueRequestDetails.amount", ExcludeFromTable = true },
         new ColumnConfig { Key = "cardIssueRequestDetails.customerIdentifier", ExcludeFromTable = true },
-        new ColumnConfig { Key = "description", ExcludeFromTable = true },
-       // new ColumnConfig { Key = "notificationType.id", ExcludeFromTable = true },
+        // new ColumnConfig { Key = "notificationType.id", ExcludeFromTable = true },
         new ColumnConfig { Key = "ignoreSecondaryPassword", ExcludeFromTable = true },
         new ColumnConfig { Key = "shahkarInquiry", ExcludeFromTable = true },
     };

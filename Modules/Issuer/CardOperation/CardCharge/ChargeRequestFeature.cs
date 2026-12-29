@@ -184,11 +184,8 @@ public static class ChargeRequestFeature
         {
             Key = "status",
             Visibility = false,
-        },  new ColumnConfig
-        {
-            Key = "status",
-            ExcludeFromTable =  true,
-        }, new ColumnConfig{
+            ExcludeFromTable = true,
+        },  new ColumnConfig{
             Key = "fromCredit",
             ExcludeFromTable =  true,
         },new ColumnConfig{

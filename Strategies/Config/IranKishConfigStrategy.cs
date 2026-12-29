@@ -60,7 +60,7 @@ public sealed class IranKishConfigStrategy : IClientConfigStrategy
             Form9Feature.Create()
         };
 
-        FeatureComposer.ApplyAffects(features);
+        // Extensions are seeded as FeatureExtension records; runtime composition moved to Application.
         return new Config
         {
             ClientName = ClientName,

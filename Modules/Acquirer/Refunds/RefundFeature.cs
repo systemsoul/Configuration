@@ -71,6 +71,7 @@ public static class RefundFeature
         {
             Key = "merchant.number",
             DisplayName = "شماره پذیرنده",
+            ExcludeFromTable = true,
         },
         new ColumnConfig
         {
@@ -173,10 +174,6 @@ public static class RefundFeature
         {
             Key = "merchant.switchCode",
           ExcludeFromTable = true
-        }, new ColumnConfig
-        {
-            Key = "merchant.number",
-            ExcludeFromTable = true
         }, new ColumnConfig
         {
             Key = "merchant.persianName",

@@ -2,5 +2,7 @@
 
 public interface IFeatureColumnService
 {
-    IList<ColumnConfig> GetColumns(string featureKey);
+    Task<IList<ColumnConfig>> GetColumnsAsync(
+        string featureKey,
+        CancellationToken cancellationToken = default);
 }

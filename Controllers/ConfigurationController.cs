@@ -1,56 +1,40 @@
-using System.Security.Claims;
-using Microsoft.AspNetCore.Authorization;
+namespace Intek_BackofficeConfig.Controllers;
 
-namespace Intek_BackofficeConfig.Controllers
+[ApiController]
+[Route("[controller]")]
+public sealed class ConfigurationController : ControllerBase
 {
-    [ApiController]
-    [Route("[controller]")]
-    public class ConfigurationController : ControllerBase
+    private readonly IConfigProvider _configProvider;
+    private readonly INavigationProvider _navigationProvider;
+    private readonly IFeatureColumnService _featureColumnService;
+
+    public ConfigurationController(
+        IConfigProvider configProvider,
+        INavigationProvider navigationProvider,
+        IFeatureColumnService featureColumnService)
     {
-        private readonly IConfigProvider _configProvider;
-        private readonly INavigationProvider _navigationProvider;
-        private readonly IFeatureColumnService _featureColumnService;
+        _configProvider = configProvider;
+        _navigationProvider = navigationProvider;
+        _featureColumnService = featureColumnService;
+    }
 
-        private readonly IHttpContextAccessor _httpContextAccessor;
+    [HttpGet("/api/configs/{client}")]
+    public async Task<IActionResult> Get(string client, CancellationToken cancellationToken)
+    {
+        return Ok(await _configProvider.GetConfigAsync(client, cancellationToken));
+    }
 
-        public ConfigurationController(
-            IConfigProvider configProvider,
-            INavigationProvider navigationProvider,
-            IFeatureColumnService featureColumnService,
-            IHttpContextAccessor httpContextAccessor
-            
-            )
-        {
-            _configProvider = configProvider;
-            _navigationProvider = navigationProvider;
-            _featureColumnService = featureColumnService;
-            _httpContextAccessor = httpContextAccessor;
-        }
+    [HttpGet("/api/navigations/{client}")]
+    public IActionResult Nav(string client)
+    {
+        return Ok(_navigationProvider.GetNavigation(client));
+    }
 
-       // [Authorize]
-        [HttpGet("/api/configs/{client}")]
-        public IActionResult Get(string client)
-        {
-            // var user = _httpContextAccessor.HttpContext?.User;
-            // var userId = user?.FindFirstValue(
-            //                  "id")
-            //              ?? user?.FindFirstValue("sub");
-
-            var config = _configProvider.GetConfig(client);
-            return Ok(config);
-        }
-
-        [HttpGet("/api/navigations/{client}")]
-        public IActionResult Nav(string client)
-        {
-            var navigation = _navigationProvider.GetNavigation(client);
-            return Ok(navigation);
-        }
-
-        [HttpGet("/api/columns/{featureKey}")]
-        public IActionResult GetColumns(string featureKey)
-        {
-            return Ok(_featureColumnService.GetColumns(featureKey));
-        }
+    [HttpGet("/api/columns/{featureKey}")]
+    public async Task<IActionResult> GetColumns(
+        string featureKey,
+        CancellationToken cancellationToken)
+    {
+        return Ok(await _featureColumnService.GetColumnsAsync(featureKey, cancellationToken));
     }
 }

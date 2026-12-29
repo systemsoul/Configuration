@@ -23,7 +23,6 @@ public static class CampaignFeature
                     new FormField { Key = "startDate",  DefaultValue = null, Validators = new() { new RequiredValidator() }},
                     new FormField { Key = "endDate", DefaultValue = null, Validators = new() { new RequiredValidator() }},
                     new FormField { Key = "minPoints", DefaultValue = null,Validators = new() { new RequiredValidator() } },
-                    new FormField { Key = "minPoints", DefaultValue = null,Validators = new() { new RequiredValidator() } },
                     new FormField { Key = "maxPoints", DefaultValue = null, Validators = new() { new RequiredValidator() } },
                     new FormField { Key = "discountPercentage", DefaultValue = null, Validators = new() { new RequiredValidator() }},
                     new FormField { Key = "isActive", DefaultValue = true, Validators = new() { new RequiredValidator() }},

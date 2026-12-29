@@ -93,11 +93,6 @@ public static class CreditAccountStatmentReportFeature
         {
             Key = "remainedInstallmentFeeAmount",
             DisplayName = "سود اقساط (باقی مانده)",
-        },
-        new ColumnConfig
-        {
-            Key = "remainedInstallmentFeeAmount",
-            DisplayName = "سود اقساط (باقی مانده)",
             Pipe = "price"
         },
         new ColumnConfig

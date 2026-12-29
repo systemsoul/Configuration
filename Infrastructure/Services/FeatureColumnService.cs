@@ -1,35 +1,41 @@
-﻿using Intek_BackofficeConfig.Infrastructure.Configurations;
+﻿using Intek_BackofficeConfig.Application.Configuration;
+using Intek_BackofficeConfig.Infrastructure.Configurations;
 using Microsoft.Extensions.Options;
 
 namespace Intek_BackofficeConfig.Services;
 
-
 public sealed class FeatureColumnService : IFeatureColumnService
-{  
+{
     private readonly SettingOptions _options;
-    private readonly IConfigProvider _configProvider;
-    
+    private readonly IClientConfigurationResolver _resolver;
+
     public FeatureColumnService(
-        IConfigProvider configProvider, 
+        IClientConfigurationResolver resolver,
         IOptions<SettingOptions> options)
     {
-        _configProvider = configProvider;
+        _resolver = resolver;
         _options = options.Value;
     }
-  
 
-    public IList<ColumnConfig> GetColumns(string featureKey)
+    public async Task<IList<ColumnConfig>> GetColumnsAsync(
+        string featureKey,
+        CancellationToken cancellationToken = default)
     {
-        var config = _configProvider.GetConfig(_options.Client);
+        var matches = (await _resolver.ResolveAsync(_options.Client, cancellationToken))
+            .SelectMany(module => module.Features.Select(feature => new { Module = module, Feature = feature }))
+            .Where(x => string.Equals(x.Feature.FeatureCode, featureKey, StringComparison.OrdinalIgnoreCase)
+                        || string.Equals(x.Feature.FeatureName, featureKey, StringComparison.OrdinalIgnoreCase)
+                        || string.Equals($"{x.Module.Code}:{x.Feature.FeatureCode}", featureKey,
+                            StringComparison.OrdinalIgnoreCase))
+            .Take(2)
+            .ToList();
 
-        var feature = config.Modules
-            .SelectMany(m => m.Features)
-            .FirstOrDefault(f => f.FeatureName.Equals(featureKey, StringComparison.OrdinalIgnoreCase));
-
-        if (feature is null)
+        if (matches.Count > 1)
+            throw new InvalidOperationException(
+                $"Feature key '{featureKey}' is ambiguous for PSP '{_options.Client}'. Use a module-qualified code.");
+        if (matches.Count == 0)
             return new List<ColumnConfig>();
-            // throw new InvalidOperationException($"Feature '{featureKey}' not found for client '{_options.Client}'.");
 
-        return feature.ColumnConfigs ?? new List<ColumnConfig>();
+        return LegacyConfigurationDtoMapper.ToFeature(matches[0].Feature).ColumnConfigs ?? new List<ColumnConfig>();
     }
 }

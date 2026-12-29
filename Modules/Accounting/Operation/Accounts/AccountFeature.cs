@@ -96,7 +96,8 @@ public static class AccountFeature
         {
             Key = "accountState",
             DisplayName = "وضعیت حساب (فعال/غیرفعال)",
-            Pipe = "active-inactive"
+            Pipe = "active-inactive",
+            ExcludeFromTable = true
         },
         new ColumnConfig
         {
@@ -131,11 +132,6 @@ public static class AccountFeature
         new ColumnConfig
         {
             Key = "expireDate",
-            ExcludeFromTable = true,
-        },
-        new ColumnConfig
-        {
-            Key = "accountState",
             ExcludeFromTable = true,
         },
         new ColumnConfig

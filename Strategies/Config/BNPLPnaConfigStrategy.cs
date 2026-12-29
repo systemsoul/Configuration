@@ -27,7 +27,7 @@ public class BNPLPnaConfigStrategy:IClientConfigStrategy
 
              };
         
-             FeatureComposer.ApplyAffects(features);
+             // Extensions are seeded as FeatureExtension records; runtime composition moved to Application.
         
         return new Config
         {
