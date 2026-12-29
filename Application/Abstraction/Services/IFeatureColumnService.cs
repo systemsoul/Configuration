@@ -1,4 +1,5 @@
-﻿namespace Intek_BackofficeConfig.Contracts.Provider;
+﻿using Intek_BackofficeConfig.Contracts.Models.Table;
+namespace Intek_BackofficeConfig.Contracts.Provider;
 
 public interface IFeatureColumnService
 {

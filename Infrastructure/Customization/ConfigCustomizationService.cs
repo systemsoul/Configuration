@@ -1,4 +1,5 @@
-﻿using Intek_BackofficeConfig.Contracts.Models;
+﻿using Intek_BackofficeConfig.Contracts.Provider;
+using Intek_BackofficeConfig.Contracts.Models;
 using Intek_BackofficeConfig.Contracts.Models.Customization;
 
 namespace Intek_BackofficeConfig.Infrastructure.Customization;

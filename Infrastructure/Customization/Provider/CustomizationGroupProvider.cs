@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Options;
+﻿using Intek_BackofficeConfig.Contracts.Provider;
+using Microsoft.Extensions.Options;
 using Intek_BackofficeConfig.Infrastructure.Customization.Options;
 using Intek_BackofficeConfig.Contracts.Models.Customization;
 
