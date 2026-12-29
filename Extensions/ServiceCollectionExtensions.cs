@@ -22,9 +22,6 @@ public static class ServiceCollectionExtensions
     {
         services.Configure<SettingOptions>(
             configuration.GetSection("Settings"));
-        // services.Configure<DebugSettings>(
-        //     configuration.GetSection("DebugSettings")
-        // );
 
         // Client Config Strategies
         services.AddSingleton<IClientConfigStrategy, PnaConfigStrategy>();
