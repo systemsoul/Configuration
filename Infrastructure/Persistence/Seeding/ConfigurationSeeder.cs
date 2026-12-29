@@ -72,8 +72,8 @@ public sealed class ConfigurationSeeder : IConfigurationSeeder
         if (string.IsNullOrWhiteSpace(_options.Version))
             throw new ConfigurationException("A non-empty seed version is required.");
 
-        // The legacy strategies are seed inputs only. The old FeatureComposer is
-        // deliberately not used for runtime composition.
+        // The legacy strategies are seed inputs only. Runtime composition uses
+        // the Application composer.
         var configs = _strategies.Values
             .OrderBy(x => x.ClientName, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(
